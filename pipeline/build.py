@@ -7,7 +7,7 @@ stills: (optional) render the given seconds as JPEGs into out/<slug>-still-<t>.j
 render: Remotion → out/<slug>.mp4
 qa:     pipeline/qa.py (glitch frames fixed, contact sheet, transcript check)
 """
-import argparse, json, os, shutil, sys
+import argparse, json, os, shutil, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ENGINE, EPSRC, OUT, WORK, ep_dir, ensure_dirs, run
 import voice, geo, sat, sound, qa
@@ -51,9 +51,14 @@ def stills(slug, secs):
 def render(slug):
     bundle()
     tmp = os.path.join(OUT, f'{slug}.tmp.mp4')
+    extra = [f'--frames={os.environ["RENDER_FRAMES"]}'] if os.environ.get('RENDER_FRAMES') else []
+    if os.environ.get('RENDER_GL'):
+        extra.append(f'--gl={os.environ["RENDER_GL"]}')
+    t0 = time.time()
     run(['npx', 'remotion', 'render', BUNDLE, 'Episode', tmp, '--codec=h264', '--crf=18', '--x264-preset=veryfast',
-         '--audio-codec=aac', '--audio-bitrate=192k', f'--concurrency={os.environ.get("RENDER_CONCURRENCY", "2")}', '--log=error'],
+         '--audio-codec=aac', '--audio-bitrate=192k', f'--concurrency={os.environ.get("RENDER_CONCURRENCY", "2")}', '--log=error', *extra],
         cwd=ENGINE)
+    print(f'render took {time.time() - t0:.0f}s', flush=True)
     os.replace(tmp, os.path.join(OUT, f'{slug}.mp4'))
 
 

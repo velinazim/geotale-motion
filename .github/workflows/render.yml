@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       slug: {description: 'episode slug (folder under episodes/)', required: true}
+      frames: {description: 'test only: frame range like 0-299 (no upload)', required: false, default: ''}
+      gl: {description: 'test only: Chrome GL backend (angle, swangle, swiftshader)', required: false, default: ''}
 concurrency:
   group: render
   cancel-in-progress: false
@@ -15,7 +17,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 2}
@@ -41,12 +43,15 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
           pip install -q -r requirements.txt
-          cd engine && npm ci --silent
+          cd engine && npm ci --silent && npx remotion browser ensure
       - name: Build (voice, maps, render, QA)
         env:
-          CHROME_PATH: /usr/bin/google-chrome
           RENDER_CONCURRENCY: '2'
-        run: python3 pipeline/build.py "${{ steps.ep.outputs.slug }}"
+          RENDER_FRAMES: ${{ github.event.inputs.frames }}
+          RENDER_GL: ${{ github.event.inputs.gl }}
+        run: |
+          if [ -n "$RENDER_FRAMES" ]; then python3 pipeline/build.py "${{ steps.ep.outputs.slug }}" --stage prep && python3 pipeline/build.py "${{ steps.ep.outputs.slug }}" --stage render; exit 0; fi
+          python3 pipeline/build.py "${{ steps.ep.outputs.slug }}"
       - name: Results
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,6 +60,7 @@ jobs:
           path: out/
           retention-days: 30
       - name: Queue for YouTube + save preview
+        if: github.event.inputs.frames == ''
         env:
           PENDING_REMOTE_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
         run: |
