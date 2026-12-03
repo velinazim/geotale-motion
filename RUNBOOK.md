@@ -47,14 +47,15 @@ most gripping topics. Never publish without the owner's "yayınla".
   optional for stills. At minimum render 4 stills of the paper/overlay scenes with
   `python3 pipeline/build.py <slug> --stage prep --stills ...` when a placeholder dir exists, and LOOK at them.
 - Commit episode files, then write `requests/render/<slug>.json` = `{"slug": "<slug>"}`, commit, push. The Action
-  "Render episode" (~15–25 min) renders, fixes half-drawn frames, transcribes the audio, saves
-  `previews/<slug>/{sheet.jpg,qa.json,status.json}` on main and queues the video on branch `pending-videos`
+  "Render episode" (~7 min) renders, fixes half-drawn frames, transcribes the audio, saves
+  `previews/<slug>/{<slug>-sheet.jpg,<slug>-qa.json,status.json}` on main and queues the video on branch `pending-videos`
   (the "Upload" Action then uploads it to YouTube as PRIVATE if the API is set up).
-- Wait: every 60 s `git pull -q`; done when `previews/<slug>/status.json` exists (max 40 min; if the run failed,
-  read the log via the run URL is not possible here — re-run once by pushing the request again with `"retry": 1`).
+- Wait: every 60 s `git pull -q`; done when `previews/<slug>/status.json` exists (max 40 min). Check the run with `gh api repos/velinazim/geotale-motion/actions/runs --jq '.workflow_runs[0] | [.id,.status,.conclusion]'`;
+  if it failed, read the log: `gh api repos/velinazim/geotale-motion/actions/runs/<id>/jobs --jq '.jobs[0].id'` then
+  `gh api repos/velinazim/geotale-motion/actions/jobs/<job id>/logs | tail -60`, fix, and push the request again with a new `"retry"` number.
 
 ## 6. Review and tell the owner
-- Look at `previews/<slug>/sheet.jpg` (every frame of it) and `qa.json`. If anything is wrong (overlap, cut label,
+- Look at `previews/<slug>/<slug>-sheet.jpg` (every frame of it) and `<slug>-qa.json`. If anything is wrong (overlap, cut label,
   wrong map, transcript mismatch beyond Whisper mishearing names/numbers), fix Scene.tsx/script and render again
   (max 2 extra rounds).
 - Get the video: `python3 tools/pending.py get <slug> /mnt/user-data/outputs/geotale --full` and send it with

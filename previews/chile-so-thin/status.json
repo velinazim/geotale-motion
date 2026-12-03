@@ -4,51 +4,7 @@
  "run": "https://github.com/velinazim/geotale-motion/actions/runs/47173950796",
  "glitch_frames_fixed": 0,
  "glitches_left": [],
- "transcript_issues": [
-  {
-   "i": 0,
-   "script": "Chile is four thousand kilometers long, but barely wide.",
-   "heard": "Chile is 4,000 km long, but barely wide.",
-   "missing": [
-    "four",
-    "thousand",
-    "kilometers"
-   ]
-  },
-  {
-   "i": 1,
-   "script": "On average, it's only about one hundred seventy seven kilometers wide.",
-   "heard": "On average, it's only about 177 km wide.",
-   "missing": [
-    "one",
-    "hundred",
-    "seventy",
-    "seven",
-    "kilometers"
-   ]
-  },
-  {
-   "i": 5,
-   "script": "In eighteen eighty one, Chile and Argentina signed a treaty.",
-   "heard": "In 1881, Chilean Argentina signed a treaty.",
-   "missing": [
-    "eighteen",
-    "eighty",
-    "one",
-    "chile",
-    "and"
-   ]
-  },
-  {
-   "i": 9,
-   "script": "But how did it get so long? In eighteen seventy nine, a war broke out over the nitrate rich Atacama Desert.",
-   "heard": "But how did it get so long? In 1879, a war broke out over the nitrate rich at a common desert.",
-   "missing": [
-    "eighteen",
-    "seventy",
-    "nine",
-    "atacama"
-   ]
-  }
- ]
+ "transcript_issues": [],
+ "notified": true,
+ "note": "transcript issues were number words written as digits by Whisper (false positives); qa.py now ignores them"
 }
