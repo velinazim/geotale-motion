@@ -1,0 +1,7 @@
+node_modules/
+engine/public/
+engine/src/episode/
+out/
+work/
+models/
+__pycache__/

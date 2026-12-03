@@ -1,0 +1,73 @@
+name: Render episode
+# Started by pushing requests/render/<slug>.json (written by the production run), or by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/render/*.json']
+  workflow_dispatch:
+    inputs:
+      slug: {description: 'episode slug (folder under episodes/)', required: true}
+concurrency:
+  group: render
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - name: Which episode
+        id: ep
+        run: |
+          if [ -n "${{ github.event.inputs.slug }}" ]; then echo "slug=${{ github.event.inputs.slug }}" >> $GITHUB_OUTPUT; exit 0; fi
+          f=$(git diff --name-only HEAD~1 HEAD -- 'requests/render/*.json' | head -1)
+          [ -z "$f" ] && { echo "no render request"; exit 1; }
+          echo "slug=$(python3 -c "import json;print(json.load(open('$f'))['slug'])")" >> $GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: engine/package-lock.json}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with: {path: models, key: models-v1}
+      - uses: actions/cache@v4
+        with: {path: work/tiles, key: tiles-${{ steps.ep.outputs.slug }}, restore-keys: tiles-}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q kokoro-onnx soundfile sherpa-onnx opencv-python-headless shapely requests scipy pillow numpy
+          cd engine && npm ci --silent
+      - name: Build (voice, maps, render, QA)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          RENDER_CONCURRENCY: '4'
+        run: python3 pipeline/build.py "${{ steps.ep.outputs.slug }}"
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.ep.outputs.slug }}
+          path: out/
+          retention-days: 30
+      - name: Queue for YouTube + save preview
+        env:
+          PENDING_REMOTE_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+        run: |
+          s="${{ steps.ep.outputs.slug }}"
+          mkdir -p work/up/$s && cp out/$s.mp4 work/up/$s/upload.mp4 && cp episodes/$s/upload.md work/up/$s/upload.md
+          [ -f episodes/$s/episode.json ] && cp episodes/$s/episode.json work/up/$s/
+          python3 tools/pending.py add work/up/$s
+          git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
+          mkdir -p previews/$s && cp out/$s-sheet.jpg out/$s-qa.json previews/$s/
+          python3 - <<PY
+          import json,os
+          q=json.load(open('out/$s-qa.json'))
+          json.dump({'slug':'$s','status':'rendered','run':'${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}',
+                     'glitch_frames_fixed':len(q.get('glitch_frames',[])),'glitches_left':q.get('glitch_after_fix',[]),
+                     'transcript_issues':q.get('transcript_issues',[])},open('previews/$s/status.json','w'),indent=1)
+          PY
+          git add previews/$s
+          git commit -qm "rendered: $s"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

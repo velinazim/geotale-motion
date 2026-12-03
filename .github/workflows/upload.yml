@@ -1,0 +1,44 @@
+name: Upload pending videos to YouTube (private)
+on:
+  push:
+    branches: [pending-videos]
+  workflow_dispatch:
+  schedule:
+    - cron: '20 */6 * * *'   # retry anything still pending every 6 hours
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: repo}
+      - uses: actions/checkout@v4
+        id: pend
+        continue-on-error: true
+        with: {ref: pending-videos, path: pending}
+      - name: Upload
+        if: steps.pend.outcome == 'success'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ ! -f repo/config/api_enabled ] || [ -z "$YT_REFRESH_TOKEN" ]; then echo "API route not enabled yet"; touch upload.log; exit 0; fi
+          pip install -q requests
+          python3 repo/tools/yt_api.py upload pending repo | tee upload.log
+      - name: Save results
+        if: steps.pend.outcome == 'success'
+        env:
+          PENDING_REMOTE_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}
+        run: |
+          cd repo
+          for s in $(grep '^uploaded ' ../upload.log | awk '{print $2}'); do python3 tools/pending.py remove "$s"; done
+          git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
+          git add uploads.json topics.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "uploaded via YouTube API"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

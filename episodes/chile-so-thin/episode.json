@@ -1,0 +1,152 @@
+{
+  "slug": "chile-so-thin",
+  "proj": {
+    "lon0": -70,
+    "lat0": -30
+  },
+  "voice": "am_michael",
+  "speed": 1.08,
+  "countries": [
+    "CHL",
+    "ARG",
+    "PER",
+    "BOL",
+    "BRA",
+    "PRY",
+    "URY",
+    "ECU",
+    "COL",
+    "VEN",
+    "GUY",
+    "SUR",
+    "FRA",
+    "PAN",
+    "CRI",
+    "FLK"
+  ],
+  "clip_box": [
+    -95,
+    -60,
+    -25,
+    15
+  ],
+  "caption_replace": [
+    [
+      [
+        "four",
+        "thousand",
+        "kilometers"
+      ],
+      "4,000+ km"
+    ],
+    [
+      [
+        "one",
+        "hundred",
+        "seventy",
+        "seven",
+        "kilometers"
+      ],
+      "177 km"
+    ],
+    [
+      [
+        "eighteen",
+        "eighty",
+        "one,"
+      ],
+      "1881,"
+    ],
+    [
+      [
+        "eighteen",
+        "seventy",
+        "nine,"
+      ],
+      "1879,"
+    ]
+  ],
+  "mosaics": [
+    {
+      "name": "wide",
+      "z": 5,
+      "box": [
+        -100,
+        -20,
+        18,
+        -62
+      ],
+      "R": 26
+    },
+    {
+      "name": "chile",
+      "z": 7,
+      "box": [
+        -84,
+        -50,
+        -14,
+        -57
+      ],
+      "R": 108
+    },
+    {
+      "name": "santiago",
+      "z": 9,
+      "box": [
+        -73.5,
+        -68,
+        -30.5,
+        -36.5
+      ],
+      "R": 430
+    }
+  ],
+  "sfx": {
+    "whoosh": [
+      0.3,
+      3.6,
+      8.9,
+      20.5,
+      32.4,
+      38.4,
+      52.8
+    ],
+    "whoosh_soft": [
+      9.3
+    ],
+    "pop": [
+      21.6,
+      22.0,
+      39.6,
+      40.0,
+      40.3,
+      8.25,
+      54.5,
+      55.9,
+      57.4,
+      49.7
+    ],
+    "thud": [
+      21.2,
+      40.9,
+      50.5
+    ],
+    "boom": [
+      43.0
+    ],
+    "ticks": [
+      {
+        "start": 11.25,
+        "n": 27,
+        "step": 0.09,
+        "f0": 900
+      },
+      {
+        "start": 42.85,
+        "n": 4,
+        "step": 0.25,
+        "f0": 1200
+      }
+    ]
+  }
+}
