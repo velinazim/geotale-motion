@@ -1,0 +1,9 @@
+kokoro-onnx
+soundfile
+sherpa-onnx
+opencv-python-headless
+shapely
+requests
+scipy
+pillow
+numpy

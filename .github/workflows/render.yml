@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22, cache: npm, cache-dependency-path: engine/package-lock.json}
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
       - uses: actions/cache@v4
         with: {path: models, key: models-v1}
       - uses: actions/cache@v4
@@ -40,12 +40,12 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
-          pip install -q kokoro-onnx soundfile sherpa-onnx opencv-python-headless shapely requests scipy pillow numpy
+          pip install -q -r requirements.txt
           cd engine && npm ci --silent
       - name: Build (voice, maps, render, QA)
         env:
           CHROME_PATH: /usr/bin/google-chrome
-          RENDER_CONCURRENCY: '4'
+          RENDER_CONCURRENCY: '2'
         run: python3 pipeline/build.py "${{ steps.ep.outputs.slug }}"
       - name: Results
         if: always()
