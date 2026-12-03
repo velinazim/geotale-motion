@@ -9,7 +9,10 @@ import numpy as np
 from PIL import Image
 from common import ROOT, ENGINE, OUT, WORK, EPSRC, ep_dir, models, run
 
-NUM = {'eighteen': '18', 'nineteen': '19', 'twenty': '20'}
+# number words / units that Whisper writes as digits or abbreviations: not errors
+SKIP = set('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen '
+           'eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion '
+           'percent kilometers kilometer meters meter miles mile and'.split())
 
 
 def small_frames(video, d):
@@ -66,7 +69,7 @@ def transcript_check(video, slug):
         rec.decode_stream(st); h = st.result.text.strip()
         ref, hyp = norm(s['text']), norm(h)
         # digits in the transcript vs words in the script are not errors: compare letters-only words
-        r2 = [w for w in ref if not w.isdigit()]; h2 = [w for w in hyp if not any(c.isdigit() for c in w)]
+        r2 = [w for w in ref if not w.isdigit() and w not in SKIP]; h2 = [w for w in hyp if not any(c.isdigit() for c in w)]
         miss = [w for w in r2 if w not in h2]
         if len(miss) > max(1, len(r2) // 6):
             diffs.append({'i': s['i'], 'script': s['text'], 'heard': h, 'missing': miss})
