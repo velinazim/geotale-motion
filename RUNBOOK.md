@@ -27,6 +27,10 @@ most gripping topics. Never publish without the owner's "yayınla".
   show digits ("4,300 km", "1881").
 - Sentence 1 = the hook (docs/HOOKS.md). Last sentence pays off the hook and loops back to the first line.
 - Run `python3 tools/hookscore.py episodes/<slug>/script.json`; rewrite the hook until it scores ≥ 8.
+- Run `python3 tools/voicecheck.py episodes/<slug>/script.json`; it must say `voice check: OK`. Owner's rule: the
+  narration must never sound like AI. No heteronyms (live, read, lead, wind, close, tear...: a viewer mocked the
+  Kaliningrad Short because the voice said "people LIVE (layv) here"), no digits/symbols/all-caps. Follow
+  docs/HOOKS.md "Voice: sound human".
 
 ## 4. Episode files
 - `episode.json` — copy `episodes/chile-so-thin/episode.json` and adapt: `proj` (lon0/lat0 = centre of the story),

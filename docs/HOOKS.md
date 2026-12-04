@@ -18,6 +18,16 @@ Shorts are won or lost in the first 1.5 seconds. Every episode follows these rul
 - Re-hook at ~50%: "But that's not the strangest part." / "And then it got weirder."
 - End on the payoff that answers the opening question and **loops** (last line flows back into the first).
 
+## Voice: sound human (owner's rule — viewers must not hear that it's AI)
+- Run `tools/voicecheck.py`. Never use words the voice can read two ways (live/lives, read, lead, wind, close,
+  tear, bow, row, minute, object, present, record, content, refuse, wound…). Rephrase: "over a million people call it
+  home", "a million people are packed in here".
+- Spell numbers as words; no symbols (%, $, &) or ALL-CAPS abbreviations in script.json (captions can show them).
+- Write like people talk: contractions (it's, didn't), short sentences, no stiff phrases ("it is worth noting",
+  "in conclusion", "delve", "fascinating"). Read each sentence aloud in your head; if it sounds like a textbook, rewrite.
+- Unusual names: write them the way they are said in English (Koenigsberg, not Königsberg) and show the real
+  spelling via caption_replace.
+
 ## Title (upload.md)
 - ≤ 60 characters, the question or the surprising claim + the place: "Why Chile Is So Thin 🇨🇱",
   "Russia's Lost Piece of Europe", "Why Egypt Lives on 5% of Its Land".
