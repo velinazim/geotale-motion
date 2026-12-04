@@ -1,0 +1,209 @@
+{
+ "slug": "kaliningrad",
+ "proj": {
+  "lon0": 22,
+  "lat0": 55
+ },
+ "voice": "am_michael",
+ "speed": 1.1,
+ "countries": [
+  "RUS",
+  "LTU",
+  "LVA",
+  "EST",
+  "BLR",
+  "POL",
+  "DEU",
+  "UKR",
+  "DNK",
+  "SWE",
+  "FIN",
+  "CZE",
+  "SVK",
+  "NOR",
+  "MDA",
+  "ROU",
+  "HUN",
+  "AUT",
+  "NLD",
+  "BEL",
+  "LUX",
+  "CHE",
+  "FRA",
+  "SVN",
+  "HRV",
+  "SRB",
+  "BIH",
+  "BGR",
+  "GBR",
+  "ESP",
+  "PRT",
+  "IRL",
+  "ITA",
+  "GRC",
+  "TUR",
+  "MKD",
+  "ALB",
+  "MNE",
+  "KOS",
+  "KAZ",
+  "GEO",
+  "ARM",
+  "AZE",
+  "ISL",
+  "DZA",
+  "TUN",
+  "LBY",
+  "MAR",
+  "CYP",
+  "SYR",
+  "IRQ",
+  "IRN"
+ ],
+ "clip_box": [
+  -12,
+  30,
+  64,
+  74
+ ],
+ "caption_replace": [
+  [
+   [
+    "koenigsberg."
+   ],
+   "K\u00d6NIGSBERG."
+  ],
+  [
+   [
+    "twelve",
+    "fifty",
+    "five,"
+   ],
+   "1255,"
+  ],
+  [
+   [
+    "nineteen",
+    "forty",
+    "five,"
+   ],
+   "1945,"
+  ],
+  [
+   [
+    "nineteen",
+    "ninety",
+    "one,"
+   ],
+   "1991,"
+  ],
+  [
+   [
+    "seven",
+    "hundred",
+    "years,"
+   ],
+   "700 years,"
+  ]
+ ],
+ "mosaics": [
+  {
+   "name": "wide",
+   "z": 6,
+   "box": [
+    2,
+    48,
+    69,
+    40
+   ],
+   "R": 79
+  },
+  {
+   "name": "mid",
+   "z": 8,
+   "box": [
+    16,
+    30,
+    57.5,
+    52.5
+   ],
+   "R": 317
+  },
+  {
+   "name": "close",
+   "z": 10,
+   "box": [
+    19.2,
+    23.2,
+    55.5,
+    54.15
+   ],
+   "R": 1270
+  }
+ ],
+ "sfx": {
+  "whoosh": [
+   0.9,
+   4.0,
+   5.5,
+   18.6,
+   28.6,
+   33.4,
+   36.8,
+   39.0,
+   43.9,
+   53.0
+  ],
+  "whoosh_soft": [
+   14.5,
+   24.4
+  ],
+  "pop": [
+   2.3,
+   3.45,
+   7.0,
+   9.3,
+   12.7,
+   21.1,
+   22.6,
+   25.3,
+   29.6,
+   34.1,
+   34.85,
+   35.4,
+   39.7,
+   41.6,
+   42.6,
+   44.4,
+   47.4,
+   49.0,
+   50.1,
+   50.9,
+   54.7
+  ],
+  "thud": [
+   10.3,
+   14.3,
+   18.45,
+   31.4,
+   37.8
+  ],
+  "boom": [
+   16.9
+  ],
+  "ticks": [
+   {
+    "start": 19.2,
+    "n": 12,
+    "step": 0.1,
+    "f0": 900
+   },
+   {
+    "start": 32.9,
+    "n": 5,
+    "step": 0.12,
+    "f0": 500
+   }
+  ]
+ }
+}
