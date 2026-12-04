@@ -2,7 +2,7 @@
 Rules: docs/HOOKS.md. One line per topic: `- [ ] Title idea — hook sentence — note`. Production takes the first
 unchecked line unless something stronger is found. Done: `- [x] ... — slug — link`.
 
-- [x] Why Chile Is So Thin 🇨🇱 — "Chile is four thousand kilometers long, but barely wide." — chile-so-thin — pending
+- [x] Why Chile Is So Thin 🇨🇱 — "Chile is four thousand kilometers long, but barely wide." — chile-so-thin — https://youtube.com/shorts/howiTGTD_gQ (private)
 - [ ] Russia's Lost Piece of Europe 🇷🇺 — "Russia owns a piece of Europe it can't even reach by land." — Kaliningrad
 - [ ] Why Egypt Lives on 5% of Its Land 🇪🇬 — "Ninety-five percent of Egyptians live on five percent of Egypt." — Nile valley
 - [ ] Spain's Two Cities in Africa 🇪🇸 — "Spain still owns two cities in Africa, and Morocco wants them back." — Ceuta & Melilla
