@@ -7,7 +7,7 @@ Every hook is a draft: research (RUNBOOK step 2) must confirm each number; fix t
 - [x] #0 2026-12-03 Why Chile Is So Thin 🇨🇱 — "Chile is four thousand kilometers long, but barely wide." — chile-so-thin — https://youtube.com/shorts/howiTGTD_gQ (private)
 
 ## December 2026
-- [ ] #1 2026-12-04 (Fri) Russia's Lost Piece of Europe 🇷🇺 — "Russia owns a piece of Europe it can't even reach by land." — Kaliningrad
+- [x] #1 2026-12-04 (Fri) Russia's Lost Piece of Europe 🇷🇺 — "Russia owns a piece of Europe it can't even reach by land." — Kaliningrad — hook fixed to "Russia owns a piece of Europe, but it doesn't touch Russia." — kaliningrad
 - [ ] #2 2026-12-07 (Mon) The US Town You Can Only Reach Through Canada 🇺🇸 — "To drive to this American town, you have to go through Canada." — Point Roberts
 - [ ] #3 2026-12-09 (Wed) Why Egypt Lives on 5% of Its Land 🇪🇬 — "Ninety-five percent of Egyptians live on five percent of Egypt." — Nile valley
 - [ ] #4 2026-12-11 (Fri) Why Russia Sold Alaska 🇺🇸 — "Russia sold Alaska for about two cents an acre." — 1867, $7.2M, Bering Strait
