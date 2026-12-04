@@ -11,9 +11,9 @@ most gripping topics. Never publish without the owner's "yayınla".
   owner has not been told yet (no `notified: true`), finish step 6 for it first instead of making a new one.
 
 ## 1. Pick the topic
-- Take the first unchecked topic in `topics.md`, unless a newer idea is clearly stronger (a "why/how" question
-  about a famous place with a surprising, visual answer). You may research (WebSearch) what geography Shorts are
-  doing well right now and add a better topic on top — but never copy another channel's exact topic/title.
+- Take the first unchecked line in `topics.md` (the fixed 30-video chain, in order). Do NOT reorder, skip or add
+  topics on your own; the owner approved this chain. Only the owner can swap a topic in (e.g. from Reserve).
+  If research shows the hook's fact is wrong, keep the topic and fix the hook.
 - Topic test (all must be yes): a 5-word question a viewer instantly wants answered; the answer is visible on a map;
   at least one "wait, what?" fact; can be told in ≤150 words.
 
