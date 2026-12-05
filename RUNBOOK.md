@@ -67,6 +67,12 @@ most gripping topics. Never publish without the owner's "yayınla".
   was found and fixed (owner's rule). Ask: "Yayınlamamı istersen 'yayınla' yaz." (Nothing is on YouTube yet at
   this point; after "yayınla" it is uploaded and goes public 1 hour later.)
 - Set `"notified": true` in previews/<slug>/status.json, tick the topic in topics.md (`[x]`, slug), commit, push.
+- Reminder (owner's rule): right after telling him, call `mcp__claude-code-remote__send_later` with
+  `delay_minutes: 60`, name "GeoTale yayınla hatırlatma <slug>", message: "Check if the owner approved <slug>: if
+  `python3 tools/pending.py list` still shows it without \"approved\": true and uploads.json has no entry for it, send
+  a PushNotification in Turkish: '<title> videosu 1 saattir onay bekliyor. İzleyip beğendiysen yayınla yaz.' Otherwise
+  do nothing." (If that tool is missing, use ToolSearch "send_later"; if it still isn't there, say in the message
+  that the 1-hour reminder could not be set.) When the reminder fires: do exactly that check, no new video.
 
 ## 7. "yayınla" (only when the owner says it) — upload then, scheduled 1 hour later
 Owner's standing rule: videos go to YouTube ONLY after "yayınla". At upload they are sent PRIVATE with publishAt =
