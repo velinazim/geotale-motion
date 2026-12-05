@@ -68,10 +68,18 @@ most gripping topics. Never publish without the owner's "yayınla".
   the private YouTube link, include it.
 - Set `"notified": true` in previews/<slug>/status.json, tick the topic in topics.md (`[x]`, slug), commit, push.
 
-## 7. "yayınla" (only when the owner says it)
-- Video in uploads.json (private) → write `requests/publish/<YYYYMMDD-HHMM>.json` =
-  `{"video_ids": ["<id>"], "requested": "<owner's words>"}`; add `"at": "<UTC ISO>"` if he names a time. Push.
-  The "Publish requested videos" Action makes it public; result in `requests/done/`. Report the public link.
+## 7. "yayınla" (only when the owner says it) — ALWAYS scheduled, never instantly public
+Owner's standing rule: "yayınla" = upload as PRIVATE, then SCHEDULE it to go public 1 hour after it is on YouTube.
+- Not in uploads.json yet (still on branch `pending-videos`): start the upload yourself
+  (`gh api -X POST repos/velinazim/geotale-motion/actions/workflows/upload.yml/dispatches -f ref=main`; bot pushes
+  don't trigger it, otherwise it only runs every 6 h), wait until uploads.json has the video as `private` (git pull
+  every 60 s, max 30 min).
+- Publish time `at` = the video's `uploaded_at` + 1 hour (UTC, `YYYY-MM-DDTHH:MM:SSZ`). If that is less than 10
+  minutes from now (video was uploaded earlier), use now + 1 hour instead. If the owner names a time himself, use his.
+- Write `requests/publish/<YYYYMMDD-HHMM>.json` = `{"video_ids": ["<id>"], "requested": "<owner's words>", "at": "<UTC>"}`,
+  push. The "Publish requested videos" Action sets publishAt (video stays private until then); result in `requests/done/`
+  and uploads.json shows `"visibility": "scheduled"`, `"scheduled_for"`. Tell the owner the link and the time in
+  Turkey time (UTC+3): "Gizli yüklendi, HH:MM'de (TR) otomatik yayınlanacak."
 - If the YouTube API is not set up yet (no `config/api_enabled`): tell him the video file is ready to upload by hand,
   with the title/description/tags from upload.md to paste.
 
