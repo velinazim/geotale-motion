@@ -7,7 +7,11 @@ They live on the git branch `pending-videos` of this repo, which is rewritten as
     python3 tools/pending.py list
     python3 tools/pending.py add <episode_dir>          # stores <episode_dir>/upload.mp4 + upload.md
     python3 tools/pending.py get <slug> <out_dir>       # copies the video and upload.md into out_dir
+    python3 tools/pending.py approve <slug> [<UTC ISO>]  # owner said "yayınla": the Upload Action uploads it
+                                                        # private + scheduled 1 h after upload (or at the given time)
     python3 tools/pending.py remove <slug>              # after a successful upload
+
+Nothing is uploaded to YouTube until the owner approves it ("approved": true).
 """
 import json, os, shutil, subprocess, sys, tempfile
 
@@ -92,6 +96,16 @@ def main():
         if os.path.exists(md):
             shutil.copy(md, os.path.join(out, os.path.basename(md)))
         print(os.path.join(out, it['file']))
+    elif cmd == 'approve':
+        slug = sys.argv[2]
+        it = next((i for i in items if i['slug'] == slug), None)
+        if not it:
+            sys.exit(f'{slug} is not pending')
+        it['approved'] = True
+        if len(sys.argv) > 3:
+            it['at'] = sys.argv[3]
+        publish(d, items, f'approve {slug}')
+        print('approved:', slug, it.get('at', '(1 h after upload)'))
     elif cmd == 'remove':
         slug = sys.argv[2]
         items = [i for i in items if i['slug'] != slug]

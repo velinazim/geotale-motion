@@ -5,15 +5,15 @@ Credentials come only from environment variables set from GitHub Secrets:
   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 (scopes: youtube.upload, youtube, yt-analytics.readonly)
 
-    python3 tools/yt_api.py upload  <pending_dir> <repo_dir>   # upload every pending video as PRIVATE
+    python3 tools/yt_api.py upload  <pending_dir> <repo_dir>   # upload APPROVED pending videos: private + scheduled
     python3 tools/yt_api.py analytics <repo_dir>               # write analytics/<date>.json
     python3 tools/yt_api.py publish <repo_dir>                 # make videos in requests/publish/*.json public
                                                                  # (or schedule them, when the request has "at")
 
-Scheduled publishing (off unless config/auto_schedule exists, which only the owner switches on):
-  config/auto_schedule = {"slots_utc": ["20:45"], "min_lead_minutes": 45}
-  Each upload is then sent as private + publishAt = the next free slot, so YouTube makes it public on its own at the
-  hour the channel's audience is watching. Without the file every upload stays private until "yayınla".
+Owner's rule: a video is uploaded only after he approved it ("yayınla" → `tools/pending.py approve <slug>`, which sets
+"approved": true in pending.json). It is uploaded PRIVATE with publishAt = upload time + 1 hour, so YouTube makes it
+public on its own one hour later; an "at" (UTC ISO) on the item, set when he names a time, is used instead if it is
+at least 15 minutes ahead. Unapproved items stay on the pending-videos branch untouched.
 Playlists: an episode.json "playlist" name (carried in pending.json) adds the video to that playlist, creating it
   (public, empty) the first time.
 """
@@ -141,18 +141,21 @@ def cmd_upload(pending_dir, repo):
     log_path = os.path.join(repo, 'uploads.json')
     log = json.load(open(log_path)) if os.path.exists(log_path) else []
     left = []
-    sched = load_schedule(repo)
     playlists = {}
     for it in items:
+        if not it.get('approved'):
+            left.append(it)
+            continue
         video = os.path.join(pending_dir, it['file'])
         md = os.path.join(pending_dir, it['file'].replace('.mp4', '.md'))
         try:
             title, desc, tags = parse_md(md)
-            publish_at = None
-            if sched:
-                same = [e for e in log if e.get('type', 'short') == it.get('type', 'short')]  # a Short and the long video may share a day
-                taken = [e.get('published_at') or e.get('scheduled_for') for e in same]
-                publish_at = next_slot(sched, taken)
+            now = dt.datetime.utcnow().replace(microsecond=0)
+            publish_at = (now + dt.timedelta(hours=1)).isoformat() + 'Z'
+            if it.get('at'):
+                want = dt.datetime.fromisoformat(it['at'].replace('Z', ''))
+                if want >= now + dt.timedelta(minutes=15):
+                    publish_at = want.isoformat(timespec='seconds') + 'Z'
             vid = upload_one(tok, video, title, desc, tags, publish_at)
             thumb = os.path.join(pending_dir, it['file'].replace('.mp4', '-thumb.jpg'))
             thumb_status = None

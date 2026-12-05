@@ -52,8 +52,8 @@ most gripping topics. Never publish without the owner's "yayınla".
   `python3 pipeline/build.py <slug> --stage prep --stills ...` when a placeholder dir exists, and LOOK at them.
 - Commit episode files, then write `requests/render/<slug>.json` = `{"slug": "<slug>"}`, commit, push. The Action
   "Render episode" (~7 min) renders, fixes half-drawn frames, transcribes the audio, saves
-  `previews/<slug>/{<slug>-sheet.jpg,<slug>-qa.json,status.json}` on main and queues the video on branch `pending-videos`
-  (the "Upload" Action then uploads it to YouTube as PRIVATE if the API is set up).
+  `previews/<slug>/{<slug>-sheet.jpg,<slug>-qa.json,status.json}` on main and queues the video on branch `pending-videos`.
+  It is NOT uploaded to YouTube until the owner says "yayınla" (step 7).
 - Wait: every 60 s `git pull -q`; done when `previews/<slug>/status.json` exists (max 40 min). Check the run with `gh api repos/velinazim/geotale-motion/actions/runs --jq '.workflow_runs[0] | [.id,.status,.conclusion]'`;
   if it failed, read the log: `gh api repos/velinazim/geotale-motion/actions/runs/<id>/jobs --jq '.jobs[0].id'` then
   `gh api repos/velinazim/geotale-motion/actions/jobs/<job id>/logs | tail -60`, fix, and push the request again with a new `"retry"` number.
@@ -64,22 +64,21 @@ most gripping topics. Never publish without the owner's "yayınla".
   (max 2 extra rounds).
 - Get the video: `python3 tools/pending.py get <slug> /mnt/user-data/outputs/geotale --full` and send it with
   SendUserFile, plus `SendUserMessage` in Turkish: title, 1-line hook, length, and ONE line "Kontrol: ..." saying what
-  was found and fixed (owner's rule). Ask: "Yayınlayayım mı? 'yayınla' demen yeterli." If uploads.json already has
-  the private YouTube link, include it.
+  was found and fixed (owner's rule). Ask: "Yayınlamamı istersen 'yayınla' yaz." (Nothing is on YouTube yet at
+  this point; after "yayınla" it is uploaded and goes public 1 hour later.)
 - Set `"notified": true` in previews/<slug>/status.json, tick the topic in topics.md (`[x]`, slug), commit, push.
 
-## 7. "yayınla" (only when the owner says it) — ALWAYS scheduled, never instantly public
-Owner's standing rule: "yayınla" = upload as PRIVATE, then SCHEDULE it to go public 1 hour after it is on YouTube.
-- Not in uploads.json yet (still on branch `pending-videos`): start the upload yourself
-  (`gh api -X POST repos/velinazim/geotale-motion/actions/workflows/upload.yml/dispatches -f ref=main`; bot pushes
-  don't trigger it, otherwise it only runs every 6 h), wait until uploads.json has the video as `private` (git pull
-  every 60 s, max 30 min).
-- Publish time `at` = the video's `uploaded_at` + 1 hour (UTC, `YYYY-MM-DDTHH:MM:SSZ`). If that is less than 10
-  minutes from now (video was uploaded earlier), use now + 1 hour instead. If the owner names a time himself, use his.
-- Write `requests/publish/<YYYYMMDD-HHMM>.json` = `{"video_ids": ["<id>"], "requested": "<owner's words>", "at": "<UTC>"}`,
-  push. The "Publish requested videos" Action sets publishAt (video stays private until then); result in `requests/done/`
-  and uploads.json shows `"visibility": "scheduled"`, `"scheduled_for"`. Tell the owner the link and the time in
-  Turkey time (UTC+3): "Gizli yüklendi, HH:MM'de (TR) otomatik yayınlanacak."
+## 7. "yayınla" (only when the owner says it) — upload then, scheduled 1 hour later
+Owner's standing rule: videos go to YouTube ONLY after "yayınla". At upload they are sent PRIVATE with publishAt =
+upload time + 1 hour, so YouTube makes them public on its own an hour later. Never make a video public instantly.
+- Video still pending (`python3 tools/pending.py list`): run `python3 tools/pending.py approve <slug>` (add a UTC ISO
+  time as 3rd argument only if the owner names a time). That push starts the "Upload" Action, which uploads only
+  approved items. Wait until uploads.json has it with `"visibility": "scheduled"` (git pull every 60 s, max 30 min;
+  if no run started, `gh api -X POST repos/velinazim/geotale-motion/actions/workflows/upload.yml/dispatches -f ref=main`).
+- Video already on YouTube as private (older uploads, e.g. chile-so-thin): write `requests/publish/<YYYYMMDD-HHMM>.json`
+  = `{"video_ids": ["<id>"], "requested": "<owner's words>", "at": "<now + 1 h, UTC ISO>"}` and push.
+- Tell the owner the link and the publish time in Turkey time (UTC+3): "YouTube'a gizli yüklendi, HH:MM'de otomatik
+  herkese açık olacak." Never say published before the time has passed.
 - If the YouTube API is not set up yet (no `config/api_enabled`): tell him the video file is ready to upload by hand,
   with the title/description/tags from upload.md to paste.
 
