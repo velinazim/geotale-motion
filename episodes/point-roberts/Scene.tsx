@@ -214,8 +214,8 @@ export const Scene: React.FC = () => {
             <feGaussianBlur stdDeviation={7 / c.z} />
           </filter>
           <pattern id="hatch" patternUnits="userSpaceOnUse" width={16 / c.z} height={16 / c.z} patternTransform="rotate(45)">
-            <rect width={16 / c.z} height={16 / c.z} fill={US_BLUE} fillOpacity={0.22} />
-            <rect width={6 / c.z} height={16 / c.z} fill="#9fd8ff" fillOpacity={0.5} />
+            <rect width={16 / c.z} height={16 / c.z} fill={US_BLUE} fillOpacity={0.08} />
+            <rect width={4 / c.z} height={16 / c.z} fill="#9fd8ff" fillOpacity={0.35} />
           </pattern>
         </defs>
 
@@ -245,7 +245,7 @@ export const Scene: React.FC = () => {
           )}
           {/* Point Roberts */}
           <path d={G.PR} fill="url(#hatch)" opacity={prFill} />
-          <path d={G.PR} fill={US_BLUE} fillOpacity={0.25} />
+          <path d={G.PR} fill={US_BLUE} fillOpacity={0.1} />
           <path d={G.PR} fill="none" stroke={US_GLOW} strokeWidth={(t > 18.4 && t < 20.2) || (t > 48.4 && t < 49.6) ? 11 + 6 * pulse : 11} strokeOpacity={0.7} vectorEffect="non-scaling-stroke" strokeLinejoin="round" filter="url(#neon)" />
           <path d={G.PR} fill="none" stroke="#e6f8ff" strokeWidth={2.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
         </g>
@@ -326,8 +326,8 @@ export const Scene: React.FC = () => {
         <Stamp text="1846" p={win(t, 7.4, 8.0, 11.6, 12.1)} color="#3a2414" />
       </div>
       {t > 7.8 && t < 14.2 && at(-121.0, 46.4, <div style={{opacity: win(t, 8.0, 8.5, 13.6, 14.1)}}><Label text="OREGON COUNTRY" size={44} color="#fff8ea" stroke="#3a2414" spacing={3} /></div>, 'oc')}
-      {charAt(250, 930, 'britDip', 8.6, 13.9, {talking: t > 8.6 && t < 9.0, mood: 'neutral', seed: 1, size: 240})}
-      {charAt(830, 960, 'usDip', 9.2, 13.9, {talking: t > 9.2 && t < 9.6, mood: 'happy', flip: true, seed: 2, size: 240})}
+      {charAt(250, 930, 'britDip', 8.6, 12.1, {talking: t > 8.6 && t < 9.0, mood: 'neutral', seed: 1, size: 240})}
+      {charAt(830, 960, 'usDip', 9.2, 12.1, {talking: t > 9.2 && t < 9.6, mood: 'happy', flip: true, seed: 2, size: 240})}
       {t > 12.3 && t < 14.0 && at(-109.5, 49, <div style={{transform: `scale(${pop(12.5, 13.6)})`}}><Label text="49°N" size={110} color="#ffe08a" stroke="#1b1b1f" spacing={2} /></div>, 'p49', 'translate(-50%,-115%)')}
       {t > 14.0 && t < 16.9 && at(-121.5, 52.6, <div style={{transform: `scale(${pop(14.05, 16.5)})`, display: 'flex', alignItems: 'center', gap: 14}}><Label text="BRITAIN" size={62} color="#fff" stroke="#7a1010" spacing={3} /></div>, 'nb')}
       {t > 15.2 && t < 16.9 && at(-119.5, 45.2, <div style={{transform: `scale(${pop(15.25, 16.5)})`, display: 'flex', alignItems: 'center', gap: 14}}><UsFlag w={80} /><Label text="AMERICA" size={62} color="#fff" stroke="#0d2a5a" spacing={3} /></div>, 'sa')}
