@@ -1,0 +1,32 @@
+name: Fetch comments
+on:
+  push:
+    branches: [main]
+    paths: ['requests/comments/*.json']
+  workflow_dispatch:
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch comments
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ ! -f config/api_enabled ] || [ -z "$YT_REFRESH_TOKEN" ]; then echo "API route not enabled yet"; exit 0; fi
+          pip install -q requests
+          python3 tools/yt_api.py comments .
+      - name: Commit
+        run: |
+          git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
+          git add -A requests comments
+          git diff --cached --quiet && exit 0
+          git commit -qm "comments fetched via YouTube API"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

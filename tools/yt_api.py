@@ -7,6 +7,7 @@ Credentials come only from environment variables set from GitHub Secrets:
 
     python3 tools/yt_api.py upload  <pending_dir> <repo_dir>   # upload APPROVED pending videos: private + scheduled
     python3 tools/yt_api.py analytics <repo_dir>               # write analytics/<date>.json
+    python3 tools/yt_api.py comments <repo_dir>                # write comments/latest.json (requests/comments/*.json)
     python3 tools/yt_api.py publish <repo_dir>                 # make videos in requests/publish/*.json public
                                                                  # (or schedule them, when the request has "at")
 
@@ -331,6 +332,30 @@ def cmd_crosslink(repo):
             print('crosslink', src, '->', dst, r.status_code, '' if r.status_code == 200 else r.text[:200])
 
 
+def cmd_comments(repo):
+    """Write comments/latest.json: recent comment threads (with replies) on the channel's videos; clears requests/comments."""
+    tok = token()
+    ch = requests.get(f'{API}/channels', params={'part': 'id', 'mine': 'true'}, headers=H(tok), timeout=30).json()
+    cid = ch['items'][0]['id']
+    r = requests.get(f'{API}/commentThreads', params={'part': 'snippet,replies', 'allThreadsRelatedToChannelId': cid,
+                     'maxResults': 50, 'order': 'time', 'textFormat': 'plainText'}, headers=H(tok), timeout=30)
+    out = []
+    for it in r.json().get('items', []):
+        top = it['snippet']['topLevelComment']['snippet']
+        out.append({'thread_id': it['id'], 'video_id': it['snippet'].get('videoId'), 'author': top.get('authorDisplayName'),
+                    'text': top.get('textDisplay'), 'likes': top.get('likeCount', 0), 'at': top.get('publishedAt'),
+                    'replies': [{'author': x['snippet'].get('authorDisplayName'), 'text': x['snippet'].get('textDisplay'),
+                                 'at': x['snippet'].get('publishedAt')} for x in it.get('replies', {}).get('comments', [])]})
+    os.makedirs(os.path.join(repo, 'comments'), exist_ok=True)
+    json.dump({'fetched_at': dt.datetime.utcnow().isoformat(timespec='seconds') + 'Z', 'status': r.status_code,
+               **({} if r.status_code == 200 else {'error': r.text[:300]}), 'comments': out},
+              open(os.path.join(repo, 'comments', 'latest.json'), 'w'), indent=1, ensure_ascii=False)
+    rd = os.path.join(repo, 'requests', 'comments')
+    for f in os.listdir(rd) if os.path.isdir(rd) else []:
+        os.remove(os.path.join(rd, f))
+    print('comments fetched', len(out))
+
+
 if __name__ == '__main__':
     c = sys.argv[1]
     if c == 'upload':
@@ -341,3 +366,5 @@ if __name__ == '__main__':
         cmd_publish(sys.argv[2])
     elif c == 'crosslink':
         cmd_crosslink(sys.argv[2])
+    elif c == 'comments':
+        cmd_comments(sys.argv[2])
