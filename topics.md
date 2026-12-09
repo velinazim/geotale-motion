@@ -9,7 +9,7 @@ Every hook is a draft: research (RUNBOOK step 2) must confirm each number; fix t
 ## December 2026
 - [x] #1 2026-12-04 (Fri) Russia's Lost Piece of Europe 🇷🇺 — "Russia owns a piece of Europe it can't even reach by land." — Kaliningrad — hook fixed to "Russia owns a piece of Europe, but it doesn't touch Russia." — kaliningrad
 - [x] #2 2026-12-07 (Mon) The US Town You Can Only Reach Through Canada 🇺🇸 — "To drive to this American town, you have to go through Canada." — Point Roberts — hook: "Point Roberts is American, but you can only drive there through Canada." — point-roberts — https://youtube.com/shorts/8XVoFl2P5QU (scheduled 2026-12-07 20:53 UTC)
-- [x] #3 2026-12-09 (Wed) Why Egypt Lives on 5% of Its Land 🇪🇬 — "Ninety-five percent of Egyptians live on five percent of Egypt." — Nile valley — hook fixed to "Ninety-five percent of Egyptians squeeze onto only four percent of Egypt." (sources: ~4%) — egypt-nile
+- [x] #3 2026-12-09 (Wed) Why Egypt Lives on 5% of Its Land 🇪🇬 — "Ninety-five percent of Egyptians live on five percent of Egypt." — Nile valley — hook fixed to "Ninety-five percent of Egyptians squeeze onto only four percent of Egypt." (sources: ~4%) — egypt-nile — https://youtube.com/shorts/h3aneBFBG_w (scheduled 2026-12-09 19:49 UTC)
 - [ ] #4 2026-12-11 (Fri) Why Russia Sold Alaska 🇺🇸 — "Russia sold Alaska for about two cents an acre." — 1867, $7.2M, Bering Strait
 - [ ] #5 2026-12-14 (Mon) Why Bolivia Has a Navy but No Sea 🇧🇴 — "Bolivia has a navy, thousands of sailors, and no coastline." — War of the Pacific (Chile series)
 - [ ] #6 2026-12-16 (Wed) Why Africa Is Bigger Than You Think — "Africa could fit the US, China and India inside it." — Mercator
