@@ -1,0 +1,26 @@
+{
+ "slug": "alaska-sale",
+ "glitch_frames": [],
+ "transcript_issues": [
+  {
+   "i": 9,
+   "script": "So in eighteen sixty-seven, it sold Alaska to the United States for seven point two million dollars.",
+   "heard": "Show in 1867, it sold Alaska to the United States for $7.2 million.",
+   "missing": [
+    "so",
+    "point",
+    "dollars"
+   ]
+  },
+  {
+   "i": 11,
+   "script": "About thirty years later, gold turned up at Nome.",
+   "heard": "About 30 years later, gold turned up and known.",
+   "missing": [
+    "at",
+    "nome"
+   ]
+  }
+ ],
+ "frames": 1619
+}
