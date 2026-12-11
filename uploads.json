@@ -17,7 +17,7 @@
   "title": "Russia's Lost Piece of Europe 🇷🇺",
   "uploaded_at": "2026-12-04T18:57:25Z",
   "visibility": "public",
-  "thumbnail": null,
+  "thumbnail": "set",
   "published_at": "2026-12-04T18:58:02Z"
  },
  {
@@ -30,7 +30,7 @@
   "visibility": "scheduled",
   "scheduled_for": "2026-12-07T20:53:33Z",
   "published_at": "2026-12-07T20:53:33Z",
-  "thumbnail": null
+  "thumbnail": "set"
  },
  {
   "slug": "egypt-nile",

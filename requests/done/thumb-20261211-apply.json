@@ -1,0 +1,26 @@
+{
+ "items": [
+  {
+   "slug": "kaliningrad",
+   "t": 2.8,
+   "apply": true
+  },
+  {
+   "slug": "point-roberts",
+   "t": 3.0,
+   "apply": true
+  }
+ ],
+ "results": [
+  {
+   "slug": "kaliningrad",
+   "ok": true,
+   "out": "thumbnail mPVJehv39Uc set\n"
+  },
+  {
+   "slug": "point-roberts",
+   "ok": true,
+   "out": "thumbnail 8XVoFl2P5QU set\n"
+  }
+ ]
+}
