@@ -9,6 +9,7 @@ Credentials come only from environment variables set from GitHub Secrets:
     python3 tools/yt_api.py analytics <repo_dir>               # write analytics/<date>.json
     python3 tools/yt_api.py comments <repo_dir>                # write comments/latest.json (requests/comments/*.json)
     python3 tools/yt_api.py publish <repo_dir>                 # make videos in requests/publish/*.json public
+    python3 tools/yt_api.py thumb <video_id> <jpg> <repo_dir>  # set the cover of an uploaded video (tools/thumbs_job.py)
                                                                  # (or schedule them, when the request has "at")
 
 Owner's rule: a video is uploaded only after he approved it ("yayınla" → `tools/pending.py approve <slug>`, which sets
@@ -356,6 +357,25 @@ def cmd_comments(repo):
     print('comments fetched', len(out))
 
 
+def set_thumb(tok, vid, jpg):
+    with open(jpg, 'rb') as f:
+        tr = requests.post(f'https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}',
+                           headers={**H(tok), 'Content-Type': 'image/jpeg'}, data=f.read(), timeout=120)
+    return 'set' if tr.status_code == 200 else f'not set ({tr.status_code}): {tr.text[:200]}'
+
+
+def cmd_thumb(vid, jpg, repo):
+    st = set_thumb(token(), vid, jpg)
+    log_path = os.path.join(repo, 'uploads.json')
+    log = json.load(open(log_path))
+    for e in log:
+        if e['id'] == vid:
+            e['thumbnail'] = st
+    json.dump(log, open(log_path, 'w'), indent=1, ensure_ascii=False)
+    print('thumbnail', vid, st)
+    return st
+
+
 if __name__ == '__main__':
     c = sys.argv[1]
     if c == 'upload':
@@ -368,3 +388,5 @@ if __name__ == '__main__':
         cmd_crosslink(sys.argv[2])
     elif c == 'comments':
         cmd_comments(sys.argv[2])
+    elif c == 'thumb':
+        cmd_thumb(sys.argv[2], sys.argv[3], sys.argv[4])

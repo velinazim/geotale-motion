@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut the YouTube cover (thumbnail) out of the rendered video: one frame that shows what the Short is about.
 
-    python3 tools/thumb.py <slug> <video.mp4> <out.jpg>
+    python3 tools/thumb.py <slug> <video.mp4> <out.jpg> [<seconds>]
 
 The time comes from episodes/<slug>/episode.json "thumb_t" (seconds). Pick a moment where the map, the place name and
 the key number/label are all on screen (usually the end of the hook). Default 3.5 s.
@@ -13,9 +13,11 @@ import imageio_ffmpeg
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def main(slug, video, out):
+def main(slug, video, out, t=None):
     epf = os.path.join(ROOT, 'episodes', slug, 'episode.json')
-    t = float(json.load(open(epf)).get('thumb_t', 3.5)) if os.path.exists(epf) else 3.5
+    if t is None:
+        t = json.load(open(epf)).get('thumb_t', 3.5) if os.path.exists(epf) else 3.5
+    t = float(t)
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     if os.path.exists(out):
         os.remove(out)
@@ -34,4 +36,4 @@ def main(slug, video, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

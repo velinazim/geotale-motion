@@ -1,0 +1,36 @@
+name: Set covers of uploaded videos
+# Started by pushing requests/thumb/*.json (see tools/thumbs_job.py). Only sets thumbnails; never changes visibility.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/thumb/*.json']
+  workflow_dispatch:
+concurrency:
+  group: youtube
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Covers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q requests imageio-ffmpeg
+          python3 tools/thumbs_job.py
+      - name: Commit
+        run: |
+          git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
+          git add -A requests previews uploads.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "covers via YouTube API"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
