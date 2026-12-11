@@ -71,7 +71,7 @@
    [
     "koenigsberg."
    ],
-   "K\u00d6NIGSBERG."
+   "KÖNIGSBERG."
   ],
   [
    [
@@ -205,5 +205,6 @@
     "f0": 500
    }
   ]
- }
+ },
+ "thumb_t": 2.8
 }
