@@ -84,7 +84,7 @@ jobs:
           q=json.load(open('out/$s-qa.json'))
           json.dump({'slug':'$s','status':'rendered','run':'${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}',
                      'glitch_frames_fixed':len(q.get('glitch_frames',[])),'glitches_left':q.get('glitch_after_fix',[]),
-                     'transcript_issues':q.get('transcript_issues',[])},open('previews/$s/status.json','w'),indent=1)
+                     'transcript_issues':q.get('transcript_issues',[]),'thumb':os.path.exists('previews/$s/$s-thumb.jpg')},open('previews/$s/status.json','w'),indent=1)
           PY
           git add previews/$s
           git commit -qm "rendered: $s"

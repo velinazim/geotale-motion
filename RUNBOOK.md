@@ -62,7 +62,9 @@ most gripping topics. Never publish without the owner's "yayınla".
 
 ## 6. Review and tell the owner
 - Look at `previews/<slug>/<slug>-sheet.jpg` (every frame of it) and `<slug>-qa.json`. Also look at the cover
-  `previews/<slug>/<slug>-thumb.jpg`; if it doesn't show the topic, change `thumb_t` and re-run. If anything is wrong (overlap, cut label,
+  `previews/<slug>/<slug>-thumb.jpg`; if it doesn't show the topic, change `thumb_t`, then (no re-render)
+  `python3 tools/pending.py get <slug> work/v --full && python3 tools/thumb.py <slug> work/v/<slug>.mp4 work/v/thumb.jpg &&
+  python3 tools/pending.py setthumb <slug> work/v/thumb.jpg`. After upload, uploads.json `"thumbnail"` says if YouTube took it. If anything is wrong (overlap, cut label,
   wrong map, transcript mismatch beyond Whisper mishearing names/numbers), fix Scene.tsx/script and render again
   (max 2 extra rounds).
 - Get the video: `python3 tools/pending.py get <slug> /mnt/user-data/outputs/geotale --full` and send it with

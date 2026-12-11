@@ -9,6 +9,7 @@ They live on the git branch `pending-videos` of this repo, which is rewritten as
     python3 tools/pending.py get <slug> <out_dir>       # copies the video and upload.md into out_dir
     python3 tools/pending.py approve <slug> [<UTC ISO>]  # owner said "yayınla": the Upload Action uploads it
                                                         # private + scheduled 1 h after upload (or at the given time)
+    python3 tools/pending.py setthumb <slug> <jpg>      # replace the cover (tools/thumb.py) without re-rendering
     python3 tools/pending.py remove <slug>              # after a successful upload
 
 Nothing is uploaded to YouTube until the owner approves it ("approved": true).
@@ -106,6 +107,14 @@ def main():
             it['at'] = sys.argv[3]
         publish(d, items, f'approve {slug}')
         print('approved:', slug, it.get('at', '(1 h after upload)'))
+    elif cmd == 'setthumb':  # replace only the cover of a pending video (no re-render)
+        slug, jpg = sys.argv[2], sys.argv[3]
+        it = next((i for i in items if i['slug'] == slug), None)
+        if not it:
+            sys.exit(f'{slug} is not pending')
+        shutil.copy(jpg, os.path.join(d, it['file'].replace('.mp4', '-thumb.jpg')))
+        publish(d, items, f'thumb {slug}')
+        print('thumbnail set:', slug)
     elif cmd == 'remove':
         slug = sys.argv[2]
         items = [i for i in items if i['slug'] != slug]
