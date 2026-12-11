@@ -36,6 +36,8 @@ most gripping topics. Never publish without the owner's "yayınla".
 - `episode.json` — copy `episodes/chile-so-thin/episode.json` and adapt: `proj` (lon0/lat0 = centre of the story),
   `countries`, optional `admin1`, `clip_box`, `mosaics` (wide → close; see pipeline/sat.py for picking z and R),
   `caption_replace`, `sfx` times (fill after timing is known).
+  `thumb_t` = the second used as the YouTube cover (owner's rule: from the cover alone a viewer must see what the
+  video is about — map + place name + the key number/label on screen, nothing half-faded; usually the end of the hook).
 - `geo_extra.py` (optional) — derived shapes (historic borders by clipping, lines, points).
 - `Scene.tsx` — the animation. Read `docs/SCENE_GUIDE.md`. Start from `episodes/chile-so-thin/Scene.tsx`
   (camera KEYS, satellite ↔ paper crossfade, neon region, labels, stamps, characters, captions). Frame 0 must
@@ -59,7 +61,8 @@ most gripping topics. Never publish without the owner's "yayınla".
   `gh api repos/velinazim/geotale-motion/actions/jobs/<job id>/logs | tail -60`, fix, and push the request again with a new `"retry"` number.
 
 ## 6. Review and tell the owner
-- Look at `previews/<slug>/<slug>-sheet.jpg` (every frame of it) and `<slug>-qa.json`. If anything is wrong (overlap, cut label,
+- Look at `previews/<slug>/<slug>-sheet.jpg` (every frame of it) and `<slug>-qa.json`. Also look at the cover
+  `previews/<slug>/<slug>-thumb.jpg`; if it doesn't show the topic, change `thumb_t` and re-run. If anything is wrong (overlap, cut label,
   wrong map, transcript mismatch beyond Whisper mishearing names/numbers), fix Scene.tsx/script and render again
   (max 2 extra rounds).
 - Get the video: `python3 tools/pending.py get <slug> /mnt/user-data/outputs/geotale --full` and send it with

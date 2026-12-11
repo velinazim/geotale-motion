@@ -74,9 +74,11 @@ jobs:
           s="${{ steps.ep.outputs.slug }}"
           mkdir -p work/up/$s && cp out/$s.mp4 work/up/$s/upload.mp4 && cp episodes/$s/upload.md work/up/$s/upload.md
           [ -f episodes/$s/episode.json ] && cp episodes/$s/episode.json work/up/$s/
+          python3 tools/thumb.py $s out/$s.mp4 work/up/$s/thumb.jpg || echo "thumbnail: skipped"
           python3 tools/pending.py add work/up/$s
           git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
           mkdir -p previews/$s && cp out/$s-sheet.jpg out/$s-qa.json previews/$s/
+          [ -f work/up/$s/thumb.jpg ] && cp work/up/$s/thumb.jpg previews/$s/$s-thumb.jpg
           python3 - <<PY
           import json,os
           q=json.load(open('out/$s-qa.json'))
