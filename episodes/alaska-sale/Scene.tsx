@@ -305,7 +305,7 @@ export const Scene: React.FC = () => {
         <>
           {at(-170.3, 66.75, <div style={{opacity: win(t, 8.3, 8.7, 11.6, 12.0)}}><Label text="RUSSIA" size={64} color="#ffd9d4" serif={false} spacing={4} stroke="#5a0c0c" /></div>, 'ru2')}
           {at(-167.75, 66.45, <div style={{opacity: win(t, 8.9, 9.3, 11.6, 12.0)}}><Label text="ALASKA" size={64} color={GOLD_LT} serif={false} spacing={4} stroke="#3a2a00" /></div>, 'ak2')}
-          {at(-168.9, 65.15, <div style={{opacity: win(t, 8.0, 8.4, 11.6, 12.0)}}><Label text="BERING STRAIT" size={46} color="#e6f4ff" serif={false} spacing={3} stroke="#0d2a5a" /></div>, 'bs')}
+          {at(-168.9, 67.05, <div style={{opacity: win(t, 8.0, 8.4, 11.6, 12.0)}}><Label text="BERING STRAIT" size={46} color="#e6f4ff" serif={false} spacing={3} stroke="#0d2a5a" /></div>, 'bs')}
           {(() => {
             const a = S(PT.DEZHNEV[0], PT.DEZHNEV[1]), b = S(PT.PWALES[0], PT.PWALES[1]);
             const d = ramp(t, 9.85, 10.6);
@@ -414,7 +414,7 @@ export const Scene: React.FC = () => {
           {at(PT.PRUDHOE[0], PT.PRUDHOE[1], <div style={{transform: `scale(${pop(46.4, 49.1)})`, transformOrigin: '50% 100%'}}><Derrick w={130} /></div>, 'der', 'translate(-50%,-100%)')}
           {[0, 1, 2].map((i) => at(PT.PRUDHOE[0] + 0.25, PT.PRUDHOE[1] + 0.05, <div style={{opacity: win(t, 46.9 + i * 0.15, 47.1 + i * 0.15, 48.9, 49.3), transform: `translate(${(i - 1) * 70}px, ${-200 - 30 * Math.sin(t * 4 + i)}px)`}}><Drop w={56} /></div>, 'dr' + i))}
           {pin(PT.PRUDHOE[0], PT.PRUDHOE[1], 'PRUDHOE BAY', win(t, 47.5, 47.9, 49.0, 49.4), 'pb', 50, '#fff', INK, true)}
-          {at(-149.5, 68.6, <div style={{opacity: win(t, 47.9, 48.3, 49.0, 49.4)}}><Label text="ARCTIC COAST" size={42} color="#e6f4ff" serif={false} spacing={3} stroke="#0d2a5a" /></div>, 'ac')}
+          {at(-149.0, 69.35, <div style={{opacity: win(t, 47.9, 48.3, 49.0, 49.4)}}><Label text="ARCTIC COAST" size={42} color="#e6f4ff" serif={false} spacing={3} stroke="#0d2a5a" /></div>, 'ac')}
           {topBadge('oil', pop(46.4, 49.1), <><Drop w={56} /><span>GIANT OIL FIELD</span></>, 470)}
         </>
       )}
