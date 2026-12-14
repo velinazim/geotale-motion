@@ -1,0 +1,16 @@
+[
+ {"scene": "hook", "text": "Bolivia has a navy with five thousand sailors, but no coast."},
+ {"scene": "hook", "text": "So why would a country with no sea need a navy?"},
+ {"scene": "coast", "text": "Because Bolivia once had a coast, right here."},
+ {"scene": "coast", "text": "About four hundred kilometers of Pacific shore, with the port of Antofagasta."},
+ {"scene": "nitrate", "text": "The Atacama behind it was full of nitrate, a fertilizer everyone wanted."},
+ {"scene": "war", "text": "Then Bolivia raised taxes on a Chilean nitrate company."},
+ {"scene": "war", "text": "In eighteen seventy-nine, Chile sent in troops. The War of the Pacific began."},
+ {"scene": "war", "text": "Chile beat Bolivia and Peru, and took the whole coast."},
+ {"scene": "treaty", "text": "In nineteen oh four, Bolivia signed it away."},
+ {"scene": "rehook", "text": "But Bolivia never stopped wanting it back."},
+ {"scene": "sea_day", "text": "Every March twenty-third, it marks the Day of the Sea."},
+ {"scene": "titicaca", "text": "Its navy trains on Lake Titicaca, almost four kilometers up."},
+ {"scene": "court", "text": "In twenty eighteen, the world court ruled Chile doesn't have to negotiate."},
+ {"scene": "outro", "text": "So the sailors wait on a mountain lake, for a sea Bolivia still calls its own."}
+]
