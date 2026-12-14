@@ -329,8 +329,8 @@ export const Scene: React.FC = () => {
       {charAt(330, 1160, 'sailor', 0.6, 6.6, {mood: t > 4.9 ? 'shock' : 'happy', seed: 1, size: 220})}
       {charAt(540, 1170, 'sailor2', 0.85, 6.6, {mood: t > 3.0 ? 'shock' : 'happy', seed: 2, size: 230})}
       {charAt(750, 1160, 'sailor', 1.1, 6.6, {mood: t > 4.9 ? 'shock' : 'happy', flip: true, seed: 3, size: 220})}
-      {t > 5.8 && t < 6.9 &&
-        at(-64.8, -18.6, <div style={{transform: `scale(${pop(5.9, 6.5, 8)}) rotate(${Math.sin(t * 6) * 6}deg)`}}><Label text="?" size={300} color={GOLD} /></div>)}
+      {t > 6.4 && t < 7.4 &&
+        at(-64.8, -18.6, <div style={{transform: `scale(${pop(6.5, 7.0, 8)}) rotate(${Math.sin(t * 6) * 6}deg)`}}><Label text="?" size={300} color={GOLD} /></div>)}
 
       {/* ===== COAST 6.9–14 ===== */}
       {t > 8.4 && t < 14.4 && at(-72.2, -19.4, <div style={{opacity: win(t, 8.5, 9.0, 13.9, 14.3)}}><Label text="PACIFIC" size={64} color="#ffffff" stroke="#24507a" /></div>)}
