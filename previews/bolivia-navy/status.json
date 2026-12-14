@@ -1,19 +1,10 @@
 {
  "slug": "bolivia-navy",
  "status": "rendered",
- "run": "https://github.com/velinazim/geotale-motion/actions/runs/49360873647",
+ "run": "https://github.com/velinazim/geotale-motion/actions/runs/49362159200",
  "glitch_frames_fixed": 0,
  "glitches_left": [],
  "transcript_issues": [
-  {
-   "i": 1,
-   "script": "So why would a country with no sea need a navy?",
-   "heard": "So why would a country with no sea meat and avi?",
-   "missing": [
-    "need",
-    "navy"
-   ]
-  },
   {
    "i": 10,
    "script": "Every March twenty-third, it marks the Day of the Sea.",
