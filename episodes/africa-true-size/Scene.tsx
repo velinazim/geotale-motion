@@ -385,7 +385,7 @@ export const Scene: React.FC = () => {
       {/* GREENLAND vs AFRICA */}
       {t > 22.6 && t < 29.8 && at(-42, 74, <div style={{opacity: win(t, 22.7, 23.1, 29.3, 29.7)}}><Label text="GREENLAND" size={64} serif={false} spacing={3} color="#fff" stroke="#1f5fa8" /></div>, 'gl')}
       {t > 23.9 && t < 29.8 && at(14, 24, <div style={{opacity: win(t, 24.0, 24.4, 26.1, 26.4)}}><Label text="AFRICA" size={70} serif={false} spacing={3} color="#fff" stroke="#8a5a00" /></div>, 'al')}
-      {topBadge('samesize', pop(25.0, 26.2), <>SAME SIZE?</>, 980, '#fff7e6', 52)}
+      {pop(25.0, 26.2) > 0.001 && <div style={{position: 'absolute', left: 610, top: 720}}><Badge s={pop(25.0, 26.2)} size={52}>SAME SIZE?</Badge></div>}
       {(() => {
         const p = win(t, 26.4, 26.9, 29.2, 29.6);
         if (p <= 0) return null;
