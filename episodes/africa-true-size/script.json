@@ -1,0 +1,62 @@
+[
+ {
+  "scene": "hook",
+  "text": "The US, China and India: all three fit inside Africa."
+ },
+ {
+  "scene": "hook",
+  "text": "So why do our maps make Africa look so small?"
+ },
+ {
+  "scene": "mercator",
+  "text": "Blame a map from fifteen sixty-nine."
+ },
+ {
+  "scene": "mercator",
+  "text": "Gerardus Mercator drew it for sailors."
+ },
+ {
+  "scene": "mercator",
+  "text": "On his map, a straight line is a steady compass course."
+ },
+ {
+  "scene": "stretch",
+  "text": "But to keep those lines straight, he had to stretch the world near the poles."
+ },
+ {
+  "scene": "stretch",
+  "text": "The farther from the equator, the bigger things look."
+ },
+ {
+  "scene": "greenland",
+  "text": "Look at Greenland. On this map, it's about as big as Africa."
+ },
+ {
+  "scene": "greenland",
+  "text": "In reality, Africa is fourteen times bigger."
+ },
+ {
+  "scene": "shrink",
+  "text": "Now drag Greenland down to the equator, and watch it shrink."
+ },
+ {
+  "scene": "equator",
+  "text": "Africa sits on the equator, so the map barely stretches it."
+ },
+ {
+  "scene": "equator",
+  "text": "That's why it looks so ordinary, while the north looks huge."
+ },
+ {
+  "scene": "outro",
+  "text": "Its real size is over thirty million square kilometers."
+ },
+ {
+  "scene": "outro",
+  "text": "Enough for the US, China, India, and much of Europe too."
+ },
+ {
+  "scene": "outro",
+  "text": "So next time a map makes Africa look small, remember this."
+ }
+]
