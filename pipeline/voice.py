@@ -10,7 +10,7 @@ import soundfile as sf
 from common import PUBLIC, EPSRC, ep_dir, episode, models, MODELS
 
 SR = 24000
-GAP_SAME, GAP_NEW = 0.22, 0.45
+GAP_SAME, GAP_NEW = 0.16, 0.32   # tight pacing: dead air loses Shorts viewers
 
 
 def tts(slug):
@@ -37,7 +37,8 @@ def tts(slug):
             words.append({'w': x, 's': round(t + lead + cum[j] * span, 3), 'e': round(t + lead + cum[j + 1] * span, 3), 'sent': i})
         sents.append({'i': i, 'scene': s['scene'], 's': round(t, 3), 'e': round(t + d, 3), 'text': s['text']})
         audio.append(smp); t += d; prev = s['scene']
-    a = np.concatenate(audio + [np.zeros(int(0.8 * SR), np.float32)])
+    # short tail so the Short loops straight back into the hook (owner's retention push, Dec 2026)
+    a = np.concatenate(audio + [np.zeros(int(ep.get('tail', 0.3) * SR), np.float32)])
     sf.write(os.path.join(PUBLIC, 'voice.wav'), a, SR)
     timing = {'duration': round(len(a) / SR, 3), 'words': words, 'sents': sents}
     json.dump(timing, open(os.path.join(EPSRC, 'timing.json'), 'w'), indent=1)

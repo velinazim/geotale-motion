@@ -1,6 +1,6 @@
 # GeoTale Motion — production runbook (one Short per run, 3 runs a week)
 
-Channel: **GeoTale Motion** — animated geography Shorts (English, 1080×1920, 45–60 s), style of @GeoGlobeTales and
+Channel: **GeoTale Motion** — animated geography Shorts (English, 1080×1920, 33–42 s since 17 Dec 2026), style of @GeoGlobeTales and
 @2MTabs: real satellite map (Sentinel-2), neon-glowing borders and labels, old-paper history maps, chibi characters,
 word-by-word captions. Owner: talks Turkish; every message to him is in Turkish. Goal: grow the channel fast with the
 most gripping topics. Never publish without the owner's "yayınla".
@@ -22,11 +22,14 @@ most gripping topics. Never publish without the owner's "yayınla".
   must be confirmed by two of them. Write `episodes/<slug>/research.md`: facts + source URLs.
 
 ## 3. Script — `episodes/<slug>/script.json`
-- 120–150 words (~45–58 s at speed 1.08), 10–15 sentences: `[{"scene": "<scene id>", "text": "..."}]`.
+- 85–105 words (~33–42 s), at most 11 sentences, none over 16 words: `[{"scene": "<scene id>", "text": "..."}]`.
+  (Owner's retention push, 17 Dec 2026 — see docs/HOOKS.md "Retention push". Longer scripts are not allowed.)
 - Numbers spelled out as words (Kokoro reads digits badly); add `caption_replace` rules in episode.json so captions
   show digits ("4,300 km", "1881").
 - Sentence 1 = the hook (docs/HOOKS.md). Last sentence pays off the hook and loops back to the first line.
 - Run `python3 tools/hookscore.py episodes/<slug>/script.json`; rewrite the hook until it scores ≥ 8.
+- Run `python3 tools/retention.py episodes/<slug>/script.json` (after episode.json exists); it must say
+  `retention check: OK` (length, loop back to the hook, playlist set).
 - Run `python3 tools/voicecheck.py episodes/<slug>/script.json`; it must say `voice check: OK`. Owner's rule: the
   narration must never sound like AI. No heteronyms (live, read, lead, wind, close, tear...: a viewer mocked the
   Kaliningrad Short because the voice said "people LIVE (layv) here"), no digits/symbols/all-caps. Follow
@@ -35,13 +38,15 @@ most gripping topics. Never publish without the owner's "yayınla".
 ## 4. Episode files
 - `episode.json` — copy `episodes/chile-so-thin/episode.json` and adapt: `proj` (lon0/lat0 = centre of the story),
   `countries`, optional `admin1`, `clip_box`, `mosaics` (wide → close; see pipeline/sat.py for picking z and R),
-  `caption_replace`, `sfx` times (fill after timing is known).
+  `caption_replace`, `sfx` times (fill after timing is known; always an impact hit at t = 0 for the hook badge),
+  `"playlist"` = the `[Series: …]` name of the topic line in topics.md.
   `thumb_t` = the second used as the YouTube cover (owner's rule: from the cover alone a viewer must see what the
   video is about — map + place name + the key number/label on screen, nothing half-faded; usually the end of the hook).
 - `geo_extra.py` (optional) — derived shapes (historic borders by clipping, lines, points).
 - `Scene.tsx` — the animation. Read `docs/SCENE_GUIDE.md`. Start from `episodes/chile-so-thin/Scene.tsx`
   (camera KEYS, satellite ↔ paper crossfade, neon region, labels, stamps, characters, captions). Frame 0 must
-  already move and show the hook visual + caption (no fade from black, no title card).
+  already move and show the hook visual + caption (no fade from black, no title card). Follow SCENE_GUIDE
+  "Cold open" (punch-in + hook badge at t = 0) and "Loop" (last camera key = first key, no fade out).
 - `upload.md` — `Title:` (≤60 chars, curiosity + place name, 1–2 emoji at most, see HOOKS.md), `Description:`
   (2–3 sentences + 3 hashtags + the imagery credit line below), `Tags:` (8–15). Credit line, always last:
   `Satellite imagery: EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. Borders: Natural Earth.`
@@ -61,6 +66,8 @@ most gripping topics. Never publish without the owner's "yayınla".
   `gh api repos/velinazim/geotale-motion/actions/jobs/<job id>/logs | tail -60`, fix, and push the request again with a new `"retry"` number.
 
 ## 6. Review and tell the owner
+- Check the length in qa.json / the file: 33–42 s. Over 44 s → trim the script and render again.
+- Look at frame 0 and the last frame side by side: same framing (loop), hook badge visible on frame 0.
 - Look at `previews/<slug>/<slug>-sheet.jpg` (every frame of it) and `<slug>-qa.json`. Also look at the cover
   `previews/<slug>/<slug>-thumb.jpg`; if it doesn't show the topic, change `thumb_t`, then (no re-render)
   `python3 tools/pending.py get <slug> work/v --full && python3 tools/thumb.py <slug> work/v/<slug>.mp4 work/v/thumb.jpg &&

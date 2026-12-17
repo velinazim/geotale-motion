@@ -1,7 +1,7 @@
 # Writing an episode Scene.tsx
 
 The engine (engine/) is a Remotion project. `pipeline/build.py` copies `episodes/<slug>/Scene.tsx` + generated data
-into `engine/src/episode/` and renders composition "Episode" (1080×1920, 30 fps, length = narration + 0.8 s).
+into `engine/src/episode/` and renders composition "Episode" (1080×1920, 30 fps, length = narration + 0.3 s tail (episode.json "tail")).
 
 Files available to the Scene (all in `./`): `timing.json` (sentence/word times), `captions.json`, `geo.json`
 (SVG path strings in map units, keyed by ISO A3 / admin1 key / geo_extra keys), `s2.json` (satellite mosaics),
@@ -27,3 +27,14 @@ Patterns (see episodes/chile-so-thin/Scene.tsx):
 
 Known renderer quirks: avoid emoji/unicode glyphs like ➜ (use SVG), avoid live SVG feTurbulence filters (use
 grain.png); heavy SVG filters can leave half-drawn frames — pipeline/qa.py detects and re-renders them.
+
+## Cold open (retention push, 17 Dec 2026)
+- KEYS[0] starts 1.6× closer (or offset for a whip-pan) and eases to the hook framing by t = 0.7 s. Never a still
+  first second.
+- Hook badge: a big neon/stamp text (2-4 words or the key number, e.g. "NAVY · NO SEA", "4,300 km") centred around
+  y 600-900, spring-pop at frame 0 (start already at ~60 % scale, not 0, so frame 0 shows it), hold until ~2.5 s,
+  then shrink away. Pair it with an `sfx` impact at t = 0.
+## Loop
+- The last KEY (at timing.duration) equals KEYS[0]'s *settled* framing (the hook framing at t = 0.7 s) and the hook
+  region glow / labels are back on; no fade to black, no end card. The last 0.3 s should look like frame 0 minus
+  the badge so the replay feels continuous.
