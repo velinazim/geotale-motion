@@ -1,0 +1,44 @@
+{
+ "video_ids": [],
+ "requested": "owner: izlenmeyi artt\u0131racak her t\u00fcrl\u00fc de\u011fi\u015fikli\u011fe var\u0131m (series playlists for the live Shorts)",
+ "playlists": {
+  "mPVJehv39Uc": "Border Oddities",
+  "8XVoFl2P5QU": "Border Oddities",
+  "b6Vdt5I6lKw": "Border Oddities",
+  "h3aneBFBG_w": "Where People Live",
+  "exHkPk-78fM": "Chile Series",
+  "na0gkVJhtvM": "Maps Lie"
+ },
+ "results": [
+  {
+   "id": "mPVJehv39Uc",
+   "playlist": "Border Oddities",
+   "result": "not added (409): {\n  \"error\": {\n    \"code\": 409,\n    \"message\": \"Requested entity already exists\",\n    \"errors\": [\n      {\n        \"message\": \"Requested entity already exists\",\n        \"domain\": \"global\",\n        \"rea"
+  },
+  {
+   "id": "8XVoFl2P5QU",
+   "playlist": "Border Oddities",
+   "result": "added"
+  },
+  {
+   "id": "b6Vdt5I6lKw",
+   "playlist": "Border Oddities",
+   "result": "added"
+  },
+  {
+   "id": "h3aneBFBG_w",
+   "playlist": "Where People Live",
+   "result": "not added (409): {\n  \"error\": {\n    \"code\": 409,\n    \"message\": \"Requested entity already exists\",\n    \"errors\": [\n      {\n        \"message\": \"Requested entity already exists\",\n        \"domain\": \"global\",\n        \"rea"
+  },
+  {
+   "id": "exHkPk-78fM",
+   "playlist": "Chile Series",
+   "result": "not added (409): {\n  \"error\": {\n    \"code\": 409,\n    \"message\": \"Requested entity already exists\",\n    \"errors\": [\n      {\n        \"message\": \"Requested entity already exists\",\n        \"domain\": \"global\",\n        \"rea"
+  },
+  {
+   "id": "na0gkVJhtvM",
+   "playlist": "Maps Lie",
+   "result": "added"
+  }
+ ]
+}
