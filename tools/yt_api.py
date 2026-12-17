@@ -296,6 +296,13 @@ def cmd_publish(repo):
                     e['published_at'] = at or dt.datetime.utcnow().isoformat(timespec='seconds') + 'Z'
                     if at:
                         e['scheduled_for'] = at
+        cache = {}
+        for vid, name in (req.get('playlists') or {}).items():   # {"playlists": {"<video id>": "<series>"}} (17 Dec 2026)
+            st = add_to_playlist(tok, vid, name, cache)
+            results.append({'id': vid, 'playlist': name, 'result': st})
+            for e in log:
+                if e['id'] == vid:
+                    e['playlist'] = name
         req['results'] = results
         json.dump(req, open(os.path.join(done, f), 'w'), indent=1)
         os.remove(os.path.join(rd, f))
