@@ -1,0 +1,26 @@
+{
+ "video_ids": [],
+ "requested": "retry after 409 on new playlists",
+ "playlists": {
+  "mPVJehv39Uc": "Border Oddities",
+  "h3aneBFBG_w": "Where People Live",
+  "exHkPk-78fM": "Chile Series"
+ },
+ "results": [
+  {
+   "id": "mPVJehv39Uc",
+   "playlist": "Border Oddities",
+   "result": "added"
+  },
+  {
+   "id": "h3aneBFBG_w",
+   "playlist": "Where People Live",
+   "result": "added"
+  },
+  {
+   "id": "exHkPk-78fM",
+   "playlist": "Chile Series",
+   "result": "added"
+  }
+ ]
+}
