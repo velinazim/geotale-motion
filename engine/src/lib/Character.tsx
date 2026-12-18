@@ -12,18 +12,26 @@ export type CharSpec = {
   mustache?: boolean;
   beard?: boolean;
   flag?: string[][]; // array of stripes, each [color] ; special 'chile'
-  flagType?: 'h' | 'v' | 'chile';
+  flagType?: 'h' | 'v' | 'chile' | 'nordic'; // nordic: stripes = [field, cross, inner cross?]
   prop?: 'scroll' | 'flag' | 'none';
 };
 
 const INK = '#2a1f17';
 
-const Flag: React.FC<{stripes: string[]; type: 'h' | 'v' | 'chile'; wave: number}> = ({stripes, type, wave}) => {
+const Flag: React.FC<{stripes: string[]; type: 'h' | 'v' | 'chile' | 'nordic'; wave: number}> = ({stripes, type, wave}) => {
   const w = 74, h = 50;
   const skew = Math.sin(wave) * 4;
   return (
     <g transform={`translate(0,0) skewY(${skew})`}>
-      {type === 'chile' ? (
+      {type === 'nordic' ? (
+        <>
+          <rect x={0} y={0} width={w} height={h} fill={stripes[0]} />
+          <rect x={21} y={0} width={10} height={h} fill={stripes[1]} />
+          <rect x={0} y={20} width={w} height={10} fill={stripes[1]} />
+          {stripes[2] && <rect x={23.5} y={0} width={5} height={h} fill={stripes[2]} />}
+          {stripes[2] && <rect x={0} y={22.5} width={w} height={5} fill={stripes[2]} />}
+        </>
+      ) : type === 'chile' ? (
         <>
           <rect x={0} y={0} width={w} height={h / 2} fill="#ffffff" />
           <rect x={0} y={h / 2} width={w} height={h / 2} fill="#d52b1e" />
