@@ -85,5 +85,19 @@
   "published_at": "2026-12-16T20:01:25Z",
   "thumbnail": "set",
   "playlist": "Maps Lie"
+ },
+ {
+  "slug": "greenland-denmark",
+  "id": "ZTZm1HZTWB4",
+  "link": "https://youtube.com/shorts/ZTZm1HZTWB4",
+  "type": "short",
+  "title": "Why Greenland Belongs to Denmark 🇬🇱",
+  "uploaded_at": "2026-12-18T18:54:24Z",
+  "visibility": "scheduled",
+  "scheduled_for": "2026-12-18T19:54:15Z",
+  "published_at": "2026-12-18T19:54:15Z",
+  "thumbnail": "set",
+  "playlist": "Border Oddities",
+  "playlist_status": "added"
  }
 ]
