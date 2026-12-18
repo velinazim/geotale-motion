@@ -5,5 +5,7 @@
  "glitch_frames_fixed": 0,
  "glitches_left": [],
  "transcript_issues": [],
- "thumb": true
+ "thumb": true,
+ "notified": true,
+ "note": "round 1 only: label overlaps fixed from local stills before render; transcript clean"
 }
