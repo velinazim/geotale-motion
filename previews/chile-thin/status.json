@@ -1,0 +1,19 @@
+{
+ "slug": "chile-thin",
+ "status": "rendered",
+ "run": "https://github.com/velinazim/geotale-motion/actions/runs/50869391538",
+ "glitch_frames_fixed": 0,
+ "glitches_left": [],
+ "transcript_issues": [
+  {
+   "i": 10,
+   "script": "Mountains, an ocean, and a war made Chile long, which is why...",
+   "heard": "Mountains and ocean, and a war made chilly long which is why.",
+   "missing": [
+    "an",
+    "chile"
+   ]
+  }
+ ],
+ "thumb": true
+}

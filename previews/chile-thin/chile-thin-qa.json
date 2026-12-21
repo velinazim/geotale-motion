@@ -1,0 +1,16 @@
+{
+ "slug": "chile-thin",
+ "glitch_frames": [],
+ "transcript_issues": [
+  {
+   "i": 10,
+   "script": "Mountains, an ocean, and a war made Chile long, which is why...",
+   "heard": "Mountains and ocean, and a war made chilly long which is why.",
+   "missing": [
+    "an",
+    "chile"
+   ]
+  }
+ ],
+ "frames": 1102
+}
