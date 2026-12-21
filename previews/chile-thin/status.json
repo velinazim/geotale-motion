@@ -15,5 +15,7 @@
    ]
   }
  ],
- "thumb": true
+ "thumb": true,
+ "notified": true,
+ "note": "round 1 only: label overlaps fixed from local stills before render; transcript issue is Whisper hearing 'Chile long' as 'chilly long' and 'an ocean' as 'and ocean'"
 }
