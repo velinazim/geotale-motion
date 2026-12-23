@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type Hat = 'tophat' | 'bicorne' | 'kepi' | 'none';
+export type Hat = 'tophat' | 'bicorne' | 'kepi' | 'cone' | 'crown' | 'wide' | 'none';
 export type CharSpec = {
   skin: string;
   coat: string;
@@ -167,6 +167,28 @@ export const Character: React.FC<{
                 <path d="M22,56 Q100,-34 178,56 Q100,36 22,56 Z" fill={spec.hatColor} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
                 <circle cx={100} cy={26} r={11} fill={spec.hatBand ?? '#d52b1e'} stroke={INK} strokeWidth={3} />
                 <circle cx={100} cy={26} r={5} fill="#fff" />
+              </g>
+            )}
+            {spec.hat === 'cone' && (
+              <g>
+                <path d="M30,54 Q100,70 170,54 L104,-30 Q100,-36 96,-30 Z" fill={spec.hatColor} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                <path d="M52,38 Q100,50 148,38" stroke={spec.hatBand ?? '#8a5a2a'} strokeWidth={5} fill="none" />
+                <path d="M74,10 Q100,18 126,10" stroke={spec.hatBand ?? '#8a5a2a'} strokeWidth={5} fill="none" />
+                <circle cx={100} cy={-34} r={9} fill={spec.hatBand ?? '#8a5a2a'} stroke={INK} strokeWidth={3} />
+              </g>
+            )}
+            {spec.hat === 'crown' && (
+              <g>
+                <path d="M56,48 L50,4 L74,24 L100,-8 L126,24 L150,4 L144,48 Z" fill={spec.hatColor} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                <rect x={56} y={38} width={88} height={12} fill={spec.hatBand ?? '#c8302a'} stroke={INK} strokeWidth={3} />
+                <circle cx={100} cy={-8} r={7} fill={spec.hatBand ?? '#c8302a'} stroke={INK} strokeWidth={2.5} />
+              </g>
+            )}
+            {spec.hat === 'wide' && (
+              <g>
+                <ellipse cx={100} cy={46} rx={86} ry={14} fill={spec.hatColor} stroke={INK} strokeWidth={5} />
+                <path d="M60,46 L66,0 Q100,-10 134,0 L140,46 Z" fill={spec.hatColor} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                <rect x={62} y={30} width={76} height={10} fill={spec.hatBand ?? '#3a2414'} />
               </g>
             )}
             {spec.hat === 'kepi' && (
