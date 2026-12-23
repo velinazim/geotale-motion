@@ -113,5 +113,19 @@
   "thumbnail": "set",
   "playlist": "Chile Series",
   "playlist_status": "added"
+ },
+ {
+  "slug": "lesotho-inside",
+  "id": "ZQL2fcuwyg8",
+  "link": "https://youtube.com/shorts/ZQL2fcuwyg8",
+  "type": "short",
+  "title": "The Country Trapped Inside South Africa 🇱🇸",
+  "uploaded_at": "2026-12-23T18:36:52Z",
+  "visibility": "scheduled",
+  "scheduled_for": "2026-12-23T19:36:47Z",
+  "published_at": "2026-12-23T19:36:47Z",
+  "thumbnail": "set",
+  "playlist": "Border Oddities",
+  "playlist_status": "added"
  }
 ]
