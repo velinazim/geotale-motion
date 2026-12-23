@@ -1,0 +1,28 @@
+{
+ "slug": "lesotho-inside",
+ "status": "rendered",
+ "run": "https://github.com/velinazim/geotale-motion/actions/runs/51407050520",
+ "glitch_frames_fixed": 0,
+ "glitches_left": [],
+ "transcript_issues": [
+  {
+   "i": 2,
+   "script": "Two centuries ago, King Moshweshwe moved his people onto a mountain.",
+   "heard": "Two centuries ago, King Myshwesh removed his people onto a mountain.",
+   "missing": [
+    "moshweshwe",
+    "moved"
+   ]
+  },
+  {
+   "i": 8,
+   "script": "Basutoland stayed British, then became free Lesotho in nineteen sixty-six.",
+   "heard": "Bassetol and Stade British then became free Lesotho in 1966.",
+   "missing": [
+    "basutoland",
+    "stayed"
+   ]
+  }
+ ],
+ "thumb": true
+}
