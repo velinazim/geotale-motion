@@ -24,5 +24,7 @@
    ]
   }
  ],
- "thumb": true
+ "thumb": true,
+ "notified": true,
+ "note": "round 1 only: character/label overlaps fixed from local stills before render; transcript issues are Whisper mishearing the names Moshoeshoe (spoken \"Moshweshwe\") and Basutoland"
 }
