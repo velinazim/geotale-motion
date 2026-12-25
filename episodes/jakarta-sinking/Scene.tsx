@@ -457,8 +457,8 @@ export const Scene: React.FC = () => {
       ), 'price')}
 
       {/* 2028 political capital */}
-      {stampTop('2028', win(t, 33.6, 33.9, 34.7, 35.0), 230, '#ffffff', 170)}
-      {screenTag(540, 280, 'POLITICAL CAPITAL', 31.3, 33.5, {size: 70, color: '#ffd23f', stroke: '#111', spacing: 1})}
+      {stampTop('2028', win(t, 33.35, 33.65, 34.7, 35.0), 230, '#ffffff', 170)}
+      {screenTag(540, 280, 'POLITICAL CAPITAL', 31.3, 32.9, {size: 70, color: '#ffd23f', stroke: '#111', spacing: 1})}
       {t > 31.2 && t < 35.2 && at(NUS[0], NUS[1], <div style={{transform: `scale(${pop(31.3, 34.8)})`, transformOrigin: '50% 100%'}}><Dome w={190} /></div>, 'dome2', 'translate(-50%,-80%)')}
       {charAt(NUS[0] - 0.62, -0.92, 'off1', 31.6, 34.8, {talking: t > 31.7 && t < 33.0, mood: 'happy', seed: 4, size: 170})}
       {charAt(NUS[0] + 0.62, -0.92, 'off2', 32.0, 34.8, {mood: 'happy', flip: true, seed: 5, size: 170})}
