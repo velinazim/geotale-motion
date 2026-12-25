@@ -1,0 +1,29 @@
+{
+ "slug": "jakarta-sinking",
+ "glitch_frames": [
+  1121,
+  1122,
+  1127,
+  1128,
+  1129
+ ],
+ "glitch_after_fix": [
+  1121,
+  1122,
+  1127,
+  1128,
+  1129
+ ],
+ "transcript_issues": [
+  {
+   "i": 5,
+   "script": "North Jakarta dropped two and a half meters in ten years.",
+   "heard": "North Jakarta dropped 2.5 meters in 10 years.",
+   "missing": [
+    "a",
+    "half"
+   ]
+  }
+ ],
+ "frames": 1174
+}

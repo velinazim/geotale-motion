@@ -1,0 +1,25 @@
+{
+ "slug": "jakarta-sinking",
+ "status": "rendered",
+ "run": "https://github.com/velinazim/geotale-motion/actions/runs/51829539782",
+ "glitch_frames_fixed": 5,
+ "glitches_left": [
+  1121,
+  1122,
+  1127,
+  1128,
+  1129
+ ],
+ "transcript_issues": [
+  {
+   "i": 5,
+   "script": "North Jakarta dropped two and a half meters in ten years.",
+   "heard": "North Jakarta dropped 2.5 meters in 10 years.",
+   "missing": [
+    "a",
+    "half"
+   ]
+  }
+ ],
+ "thumb": true
+}
