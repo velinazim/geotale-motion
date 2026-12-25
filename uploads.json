@@ -127,5 +127,19 @@
   "thumbnail": "set",
   "playlist": "Border Oddities",
   "playlist_status": "added"
+ },
+ {
+  "slug": "jakarta-sinking",
+  "id": "43adv0bOMpg",
+  "link": "https://youtube.com/shorts/43adv0bOMpg",
+  "type": "short",
+  "title": "Jakarta Is Sinking, So Indonesia Is Moving Its Capital 🇮🇩",
+  "uploaded_at": "2026-12-25T19:22:26Z",
+  "visibility": "scheduled",
+  "scheduled_for": "2026-12-25T20:22:19Z",
+  "published_at": "2026-12-25T20:22:19Z",
+  "thumbnail": "set",
+  "playlist": "Where People Live",
+  "playlist_status": "added"
  }
 ]
