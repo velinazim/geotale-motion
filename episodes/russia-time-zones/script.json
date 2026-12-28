@@ -1,0 +1,13 @@
+[
+ {"scene": "hook", "text": "Russia has eleven time zones, but one country has even more."},
+ {"scene": "hook", "text": "So how wide is Russia, and who beats it?"},
+ {"scene": "width", "text": "Russia stretches about nine thousand kilometers, from the Baltic Sea to the Pacific."},
+ {"scene": "clocks", "text": "When Moscow starts work at nine, Kamchatka's already heading home at six."},
+ {"scene": "cut", "text": "In twenty ten, President Medvedev cut them down to nine."},
+ {"scene": "cut", "text": "Four years later, Russia brought all eleven back."},
+ {"scene": "rehook", "text": "But that's not the strangest part."},
+ {"scene": "france", "text": "France has twelve time zones."},
+ {"scene": "france", "text": "Its overseas lands are scattered across three oceans, from Tahiti to Reunion."},
+ {"scene": "france", "text": "Mainland France needs just one."},
+ {"scene": "outro", "text": "So the biggest country on Earth loses this one, because..."}
+]
