@@ -3,6 +3,7 @@ Rules: docs/HOOKS.md. The chain is FIXED: each production run takes the first un
 Do not reorder or swap topics unless the owner asks. Line format: `- [ ] #N YYYY-MM-DD (day) Title — hook — note`.
 Done: tick it `[x]` and append `— slug — link`. If a run is missed, the next run takes the oldest unchecked line.
 Every line has a `[Series: …]` tag → episode.json "playlist" (docs/HOOKS.md "Series").
+Hooks below were drafted before the "Curiosity first" rules (29 Dec 2026): use them as one of the 5 candidates, not as the final line.
 Every hook is a draft: research (RUNBOOK step 2) must confirm each number; fix the hook if a fact is off.
 
 - [x] #0 2026-12-03 Why Chile Is So Thin 🇨🇱 — "Chile is four thousand kilometers long, but barely wide." — chile-so-thin — https://youtube.com/shorts/howiTGTD_gQ (private) [Series: Chile Series]
@@ -19,7 +20,7 @@ Every hook is a draft: research (RUNBOOK step 2) must confirm each number; fix t
 - [x] #8 2026-12-23 (Wed) The Country Inside Another Country 🇱🇸 — "Lesotho is completely surrounded by just one other country." — enclave states — hook: "Lesotho is a whole kingdom, trapped inside South Africa." — lesotho-inside — https://youtube.com/shorts/ZQL2fcuwyg8 (scheduled 2026-12-23 19:36 UTC) [Series: Border Oddities]
 - [x] #9 2026-12-25 (Fri) Why Indonesia Is Moving Its Capital 🇮🇩 — "Indonesia's capital is sinking faster than almost any city on Earth." — Jakarta → Nusantara — hook fixed to "Parts of Jakarta sink twenty-five centimeters yearly, so the government's leaving." (North Jakarta up to ~25 cm/yr) — jakarta-sinking — https://youtube.com/shorts/43adv0bOMpg (scheduled 2026-12-25 20:22 UTC) [Series: Where People Live]
 - [x] #10 2026-12-28 (Mon) Why Russia Has 11 Time Zones 🇷🇺 — "When it's breakfast in one part of Russia, it's bedtime in another." — width of Russia — hook: "Russia has eleven time zones, but one country has even more." (France 12) — russia-time-zones — https://youtube.com/shorts/nuCvRINvWec (scheduled 2026-12-28 20:45 UTC) [Series: Maps Lie]
-- [ ] #11 2026-12-30 (Wed) The Border That Runs Through Houses 🇧🇪🇳🇱 — "In this town, your front door decides your country." — Baarle-Hertog [Series: Border Oddities]
+- [ ] #11 2026-12-30 (Wed) The Border That Runs Through Houses 🇧🇪🇳🇱 — "Move your front door in this town, and your house changes countries." (front-door rule + moved doors confirmed 29 Dec: Atlas Obscura "The Migrating House", Expatica) — Baarle-Hertog [Series: Border Oddities]
 - [ ] #12 2027-01-01 (Fri) Bosnia's Tiny Coast 🇧🇦 — "Bosnia's tiny coastline cuts Croatia in two." — Neum corridor, Pelješac bridge [Series: Border Oddities]
 
 ## January 2027

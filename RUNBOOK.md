@@ -27,7 +27,9 @@ most gripping topics. Never publish without the owner's "yayınla".
 - Numbers spelled out as words (Kokoro reads digits badly); add `caption_replace` rules in episode.json so captions
   show digits ("4,300 km", "1881").
 - Sentence 1 = the hook (docs/HOOKS.md). Last sentence pays off the hook and loops back to the first line.
-- Run `python3 tools/hookscore.py episodes/<slug>/script.json`; rewrite the hook until it scores ≥ 8.
+- Hook (owner, 29 Dec 2026): follow docs/HOOKS.md "Curiosity first". Write 5 different hooks into
+  `episodes/<slug>/hooks.json`, pick the one that hides the reason and makes a viewer ask "wait, how?".
+- Run `python3 tools/hookscore.py episodes/<slug>/script.json`; rewrite until it says OK (≥ 8, no FAIL).
 - Run `python3 tools/retention.py episodes/<slug>/script.json` (after episode.json exists); it must say
   `retention check: OK` (length, loop back to the hook, playlist set).
 - Run `python3 tools/voicecheck.py episodes/<slug>/script.json`; it must say `voice check: OK`. Owner's rule: the

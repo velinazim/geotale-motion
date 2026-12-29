@@ -10,17 +10,37 @@ video in a series playlist. `tools/retention.py` enforces it.
 
 ## The first 1.5 seconds
 1. **No warm-up.** Sentence 1 is the hook. No "Hi", "Did you know", "In this video", channel name, or title card.
-2. **Say the surprising fact or the impossible question as a statement of tension**, ≤ 12 words, concrete, with a
-   place name the viewer knows: "Chile is four thousand kilometers long — and barely wider than a city."
-   "Russia owns a piece of Europe it can't even reach by land." "Ninety-five percent of Egypt lives on five percent of it."
+2. **Curiosity first (see the section below): say the strange result, hide the reason.** ≤ 12 words, concrete. The
+   place may stay unnamed ("this country", "this town") when that adds curiosity; the map and badge show it.
 3. **Picture = words, and a visual shock before the voice lands.** Frame 0 already shows the thing the hook names,
    in motion: a fast punch-in (camera z ×1.6 → ×1 within 0.7 s, or a whip-pan), the region already glowing, and a
    big **hook badge** (the key number or the 2-4 word claim: "4,300 km × 177 km", "NAVY · NO SEA", "3 IN 1")
    popping at t = 0 with an impact sfx, held ~2.5 s above the caption band. Caption visible on frame 0.
    Someone scrolling with the sound off must get the "wait, what?" from frame 0 alone.
-4. **Open loop by second 3:** the question the video answers ("So why…?" / "How did that happen?").
+4. **Open loop by second 3:** sentence 2 makes the mystery bigger with a new fact or a consequence. It does not
+   answer it, and it does not just ask the title again ("So why…?").
 5. **Something changes on screen every 1.5–2.5 s** (camera move, label pop, character, stamp, icon). Never a still
    for more than 3 s.
+
+## Curiosity first (owner, 29 Dec 2026: "ilk cümle merak uyandırmıyor")
+In the first 12 episodes most hooks were "X, but Y" (the whole fact handed over at once) and almost every second
+sentence was "So why/how…?". It sounded like a lesson and left nothing to wait for. Rules:
+1. **Sentence 1 says the strange result and withholds the reason.** Test: read only sentence 1. Does a viewer ask
+   "wait, how?" or does he nod and scroll? If he nods, rewrite.
+2. **No repeated patterns.** "X, but Y" hooks and "So why/how…?" second sentences may not be used if either of the
+   last 2 episodes used them. Vary the shape: a denied assumption, a rule that sounds absurd, an effect without
+   its cause, a consequence for the viewer ("you").
+3. **Write 5 really different hooks, pick the strongest**, save all in `episodes/<slug>/hooks.json` (format in
+   tools/hookscore.py). A hook is dropped if it is not strictly true: curiosity never beats accuracy.
+4. The payoff must come in the video; never a mystery that stays unanswered.
+
+| Old | Better |
+|---|---|
+| Russia has eleven time zones, but one country has even more. | The country with the most time zones isn't Russia. |
+| Lesotho is a whole kingdom, trapped inside South Africa. | You can't drive out of this country without entering South Africa. |
+| Parts of Jakarta sink twenty-five centimeters yearly… | This ground dropped two and a half meters in ten years. No earthquake. |
+
+Measure: "stayed vs swiped" in Studio for the next 5-6 Shorts against 57-71 % for the first 6.
 
 ## Body
 - One idea per sentence. Concrete nouns, numbers, dates. Characters for people/countries in conflict.
@@ -50,6 +70,6 @@ video in a series playlist. `tools/retention.py` enforces it.
   "Russia's Lost Piece of Europe", "Why Egypt Lives on 5% of Its Land".
 - One flag emoji at most; no clickbait that the video does not pay off; no ALL CAPS words except place codes.
 
-## Hook score (tools/hookscore.py, aim ≥ 8/10)
-+2 place name in first 6 words · +2 number or superlative · +2 contradiction/tension word (but, yet, only, barely,
-can't, never, inside) · +2 ≤ 12 words · +1 no filler opener · +1 ends with a question or open loop within 2 sentences.
+## Hook check (tools/hookscore.py, needs ≥ 8/10 and no FAIL)
+Checks length, filler, repeated patterns against the last 2 episodes, and hooks.json (5 candidates, chosen one,
+the viewer's question, what is withheld). It cannot tell if a line is gripping: apply the test in rule 1 yourself.
