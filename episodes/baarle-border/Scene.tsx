@@ -153,7 +153,7 @@ export const Scene: React.FC = () => {
   const hookGlow = t < 11 ? 1 : ramp(t, 36.2, 37.0);
   const ENCL: any[] = G.ENCL_L;
   const nPieces = ENCL.length;
-  const popT = (i: number) => 4.25 + (i * 2.4) / nPieces; // pieces counted up while "twenty-two" comes
+  const popT = (i: number) => 4.25 + (i * 1.95) / nPieces; // pieces counted up while "twenty-two" comes
   const counting = t > 3.6 && t < 7.6;
   const shown = t < 4.25 ? nPieces : Math.min(nPieces, ENCL.filter((_, i) => t >= popT(i)).length);
   const nlGlow = t < 7.6 ? 0.55 : t < 11 ? 1 : 0.55;
@@ -206,7 +206,7 @@ export const Scene: React.FC = () => {
           {neonPath(G.BEL_MAIN, BE, '#ffd0cc', t > 3.5 && t < 8.2 ? win(t, 3.6, 4.2, 7.6, 8.2) : 0, 8, 'main', 0.18)}
           {/* the 22 Belgian pieces */}
           {ENCL.map((e, i) => {
-            const vis = counting ? (t >= popT(i) ? 1 : 0.15) : Math.max(0.5, hookGlow);
+            const vis = counting ? (t >= popT(i) ? 1 : 0.35) : Math.max(0.5, hookGlow);
             const s = counting && t >= popT(i) ? 1 + 0.6 * (1 - ramp(t, popT(i), popT(i) + 0.3)) : 1;
             return neonPath(e[0], BE, '#ffe1dc', vis * (0.6 + 0.4 * (s - 1 > 0 ? 1 : 1)), 9 * s, 'e' + i, 0.38);
           })}
@@ -265,7 +265,7 @@ export const Scene: React.FC = () => {
       {t > 4.1 && t < 7.8 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 470, display: 'flex', justifyContent: 'center', opacity: win(t, 4.1, 4.3, 7.4, 7.8)}}>
           <div style={{transform: `scale(${0.9 + 0.25 * (1 - ramp(t, Math.max(4.25, popT(Math.max(0, shown - 1))), Math.max(4.25, popT(Math.max(0, shown - 1))) + 0.2))}) rotate(-2deg)`, display: 'flex', alignItems: 'baseline', gap: 16, background: 'rgba(10,14,22,0.82)', border: `6px solid ${BE}`, borderRadius: 26, padding: '6px 30px 10px', boxShadow: `0 0 30px ${BE}`}}>
-            <Label text={String(t > 6.75 ? 22 : Math.round((shown * 22) / nPieces))} size={130} color="#ffd23f" serif={false} spacing={0} stroke="#111" />
+            <Label text={String(t > 6.2 ? 22 : Math.round((shown * 22) / nPieces))} size={130} color="#ffd23f" serif={false} spacing={0} stroke="#111" />
             <Label text="PIECES" size={60} color="#fff" serif={false} spacing={2} stroke="#111" />
           </div>
         </div>
