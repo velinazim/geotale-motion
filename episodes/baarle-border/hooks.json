@@ -1,0 +1,12 @@
+{
+ "candidates": [
+  "Move your front door here, and your house changes countries.",
+  "This house has two addresses in two different countries.",
+  "In this town, you can cross a border without leaving your sofa.",
+  "Belgium is hiding twenty-two pieces of itself inside the Netherlands.",
+  "Some owners here switched countries without ever moving house."
+ ],
+ "chosen": 0,
+ "viewer_question": "How can moving a door put a house in another country?",
+ "withheld": "Medieval land deals left Belgium in 22 patches inside the Dutch town, the 1843 treaty split it field by field, and a house's country is decided by where its front door is."
+}
