@@ -1,6 +1,16 @@
 {
  "slug": "baarle-border",
  "glitch_frames": [],
- "transcript_issues": [],
+ "transcript_issues": [
+  {
+   "i": 1,
+   "script": "Belgium is scattered through the Dutch town of Baarle in twenty-two pieces.",
+   "heard": "Belgium is scattered through the Dutch town of Barb and 22 pieces.",
+   "missing": [
+    "baarle",
+    "in"
+   ]
+  }
+ ],
  "frames": 1113
 }

@@ -1,9 +1,19 @@
 {
  "slug": "baarle-border",
  "status": "rendered",
- "run": "https://github.com/velinazim/geotale-motion/actions/runs/52814217546",
+ "run": "https://github.com/velinazim/geotale-motion/actions/runs/52815013965",
  "glitch_frames_fixed": 0,
  "glitches_left": [],
- "transcript_issues": [],
+ "transcript_issues": [
+  {
+   "i": 1,
+   "script": "Belgium is scattered through the Dutch town of Baarle in twenty-two pieces.",
+   "heard": "Belgium is scattered through the Dutch town of Barb and 22 pieces.",
+   "missing": [
+    "baarle",
+    "in"
+   ]
+  }
+ ],
  "thumb": true
 }
