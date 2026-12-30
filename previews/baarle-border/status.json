@@ -15,5 +15,7 @@
    ]
   }
  ],
- "thumb": true
+ "thumb": true,
+ "notified": true,
+ "note": "round 2: piece counter reached only 18 when the voice said 22 (24 OSM polygons), fixed; enclaves from Overpass (OSM); transcript issue = Whisper mishearing the name Baarle"
 }
