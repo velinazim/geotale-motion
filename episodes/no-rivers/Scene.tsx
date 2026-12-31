@@ -304,7 +304,7 @@ export const Scene: React.FC = () => {
       {[[[21.1, 25.7], [21.6, 28], [20.2, 30.4], [20.07, 32.1]], [[21.1, 25.7], [19.5, 29.3], [17, 31.0], [16.59, 31.2]], [[14.4, 27.5], [14.2, 29.3], [13.6, 31.3], [13.19, 32.88]], [[23.3, 24.2], [21.1, 25.7]]].map((p, i) => route('ly' + i, p, T('l6') + 0.2 + i * 0.25, 2.2, En('l6'), CY, () => <Icon n="drop" w={56} t={t} />, undefined, 10))}
       {pin(13.19, 32.88, 'TRIPOLI', T('l6') + 2.4, En('l6'), 'l')}{pin(20.07, 32.1, 'BENGHAZI', T('l6') + 2.2, En('l6'), 'r')}{pin(16.59, 31.2, 'SIRTE', T('l6') + 2.6, En('l6'), 't')}
       {fact('l6', 'LARGEST', 'IRRIGATION PROJECT ON EARTH', T('l6') + 4.4, En('l6'), {x: 1450, y: 760, col: YE, size: 92})}
-      {fact('l7', 'NO REFILL', 'THIS WATER IS A ONE-TIME DEAL', T('l7') + 4.0, En('l7'), {x: 1400, y: 270, col: RD, size: 104})}
+      {fact('l7', 'NO REFILL', 'THIS WATER IS A ONE-TIME DEAL', T('l7') + 2.6, En('l7'), {x: 1400, y: 270, col: RD, size: 104})}
 
       {/* ===== EUROPE ===== */}
       {fact('m1', '3 MORE', 'HIDING IN EUROPE', T('m1') + 1.2, En('m1'), {x: 480, y: 300, size: 104})}
