@@ -1,0 +1,52 @@
+name: Render long video
+# Started by pushing requests/long/<slug>.json = {"slug": "...", "stills": "1,20,55"} (check frames only) or {"slug": "..."} (full render).
+# Results go to previews/<slug>/ on main; the video goes to the orphan branch long-<slug> in parts under 95 MB. Nothing is uploaded to YouTube.
+on:
+  push:
+    branches: [main]
+    paths: ['requests/long/*.json']
+concurrency: {group: render-long, cancel-in-progress: true}
+permissions: {contents: write}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: ep
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- 'requests/long/*.json' | head -1); [ -z "$f" ] && exit 1
+          python3 -c "import json,re;d=json.load(open('$f'));s=d['slug'];t=d.get('stills','');assert re.fullmatch(r'[a-z0-9-]+',s) and re.fullmatch(r'[0-9.,]*',t);print('slug='+s);print('stills='+t)" >> $GITHUB_OUTPUT
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: engine/package-lock.json}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: requirements.txt}
+      - uses: actions/cache@v4
+        with: {path: models, key: models-v1}
+      - uses: actions/cache@v4
+        with: {path: work/tiles, key: "tiles-long-${{ steps.ep.outputs.slug }}-${{ github.run_id }}", restore-keys: "tiles-long-${{ steps.ep.outputs.slug }}"}
+      - run: |
+          pip install -q -r requirements.txt
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          cd engine && npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Build
+        env: {SLUG: "${{ steps.ep.outputs.slug }}", STILLS: "${{ steps.ep.outputs.stills }}", RENDER_CONCURRENCY: '4'}
+        run: |
+          python3 pipeline/long.py "$SLUG" --stage prep
+          if [ -n "$STILLS" ]; then python3 pipeline/long.py "$SLUG" --stage stills --stills "$STILLS"; else python3 pipeline/long.py "$SLUG" --stage render && python3 pipeline/long.py "$SLUG" --stage qa; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ steps.ep.outputs.slug }}", path: out/*.*, retention-days: 30}
+      - name: Save
+        env: {S: "${{ steps.ep.outputs.slug }}"}
+        run: |
+          git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
+          mkdir -p previews/$S && rm -f previews/$S/*; cp out/$S-*.jpg previews/$S/; cp out/$S-qa.json previews/$S/ 2>/dev/null || true
+          echo "{\"run\": \"${{ github.run_id }}\", \"stills\": \"${{ steps.ep.outputs.stills }}\"}" > previews/$S/status.json
+          if [ -f out/$S.mp4 ]; then
+            d=$(mktemp -d); split -b 90M -d out/$S.mp4 $d/$S.mp4.part; cp out/$S-thumb.jpg $d/
+            (cd $d && git init -q && git add -A && git -c user.name=bot -c user.email=velinazim0776@gmail.com commit -qm "video $S" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/long-$S)
+          fi
+          git add previews/$S; git commit -qm "long preview: $S"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

@@ -1,0 +1,487 @@
+[
+{
+"id": "h1",
+"scene": "hook",
+"text": "This country is bigger than Mexico, and not one river runs through it."
+},
+{
+"id": "h2",
+"scene": "hook",
+"text": "More than thirty-five million people call it home."
+},
+{
+"id": "h3",
+"scene": "hook",
+"text": "So what comes out of their taps?"
+},
+{
+"id": "h4",
+"scene": "hook",
+"text": "And it isn't alone. Nineteen countries on Earth have no permanent river."
+},
+{
+"id": "h5",
+"scene": "hook",
+"text": "One of them keeps a lake of drinking water under the sand."
+},
+{
+"id": "h6",
+"scene": "hook",
+"text": "One built a river you could drive a truck through."
+},
+{
+"id": "h7",
+"scene": "hook",
+"text": "One drank from the belly of a cargo ship."
+},
+{
+"id": "h8",
+"scene": "hook",
+"text": "And one more country had fifty rivers not long ago. We'll get to what happened there."
+},
+{
+"id": "r1",
+"scene": "rule",
+"text": "One quick rule first. A dry riverbed that floods a few days a year doesn't count."
+},
+{
+"id": "r2",
+"scene": "rule",
+"text": "To make it a river, the water has to flow all year."
+},
+{
+"id": "a1",
+"scene": "arabia",
+"text": "Seven countries fill the Arabian Peninsula, and all seven are on the list."
+},
+{
+"id": "a2",
+"scene": "arabia",
+"text": "From space, that looks wrong. You can see the valleys branching like veins."
+},
+{
+"id": "a3",
+"scene": "arabia",
+"text": "They're called wadis, and almost all year long, they're bone dry."
+},
+{
+"id": "s1",
+"scene": "saudi",
+"text": "Saudi Arabia is the giant of the group, and it drinks the sea."
+},
+{
+"id": "s2",
+"scene": "saudi",
+"text": "Huge plants on the coast pull the salt out of seawater."
+},
+{
+"id": "s3",
+"scene": "saudi",
+"text": "Then pumps push that water uphill, all the way to Riyadh, about six hundred meters above the beach."
+},
+{
+"id": "s4",
+"scene": "saudi",
+"text": "The pipes add up to more than fourteen thousand kilometers. That's over twice the length of the Nile."
+},
+{
+"id": "s5",
+"scene": "saudi",
+"text": "But the kingdom had another source, and it burned through it on something strange."
+},
+{
+"id": "s6",
+"scene": "saudi",
+"text": "Deep below the sand sat ancient water, trapped there for thousands of years."
+},
+{
+"id": "s7",
+"scene": "saudi",
+"text": "In the nineteen eighties, farmers pumped it up to grow wheat. In the middle of the desert."
+},
+{
+"id": "s8",
+"scene": "saudi",
+"text": "It worked so well that Saudi Arabia became one of the top wheat exporters in the world."
+},
+{
+"id": "s9",
+"scene": "saudi",
+"text": "Then the wells began to fail. In two thousand eight, the government started shutting the whole thing down."
+},
+{
+"id": "k1",
+"scene": "kuwait",
+"text": "Next door, Kuwait had an even stranger plan. It imported a river, by boat."
+},
+{
+"id": "k2",
+"scene": "kuwait",
+"text": "Wooden ships sailed to the Shatt al-Arab in Iraq, and came home full of river water."
+},
+{
+"id": "k3",
+"scene": "kuwait",
+"text": "About eighty thousand gallons a day, for an entire city."
+},
+{
+"id": "k4",
+"scene": "kuwait",
+"text": "And when a storm kept the ships in port, water sellers could name their price."
+},
+{
+"id": "k5",
+"scene": "kuwait",
+"text": "That only ended in the nineteen fifties, when Kuwait learned to drink the sea too."
+},
+{
+"id": "b1",
+"scene": "bahrain",
+"text": "Bahrain didn't need ships. Its fresh water came from the bottom of the sea."
+},
+{
+"id": "b2",
+"scene": "bahrain",
+"text": "Springs pushed up through the seabed, right underneath the salt water."
+},
+{
+"id": "b3",
+"scene": "bahrain",
+"text": "Pearl divers swam down with goatskin bags, filled them underwater, and came up with a drink."
+},
+{
+"id": "b4",
+"scene": "bahrain",
+"text": "Many people say that's where the name comes from. Bahrain means two seas."
+},
+{
+"id": "b5",
+"scene": "bahrain",
+"text": "Today the ground has been pumped so hard that salt is creeping in."
+},
+{
+"id": "q1",
+"scene": "qatar",
+"text": "Qatar gets nearly all its water from desalination plants. So what if they stop?"
+},
+{
+"id": "q2",
+"scene": "qatar",
+"text": "Its answer is some of the largest water tanks ever built. They hold enough for seven days."
+},
+{
+"id": "u1",
+"scene": "uae",
+"text": "The Emirates wanted three months. That's the hidden lake."
+},
+{
+"id": "u2",
+"scene": "uae",
+"text": "They cleaned seawater, piped it a hundred and sixty kilometers into the Liwa dunes, and pumped it underground."
+},
+{
+"id": "u3",
+"scene": "uae",
+"text": "Filling it took more than two years."
+},
+{
+"id": "u4",
+"scene": "uae",
+"text": "In an emergency, it can supply a million people for ninety days."
+},
+{
+"id": "o1",
+"scene": "oman",
+"text": "Oman solved this long before electricity."
+},
+{
+"id": "o2",
+"scene": "oman",
+"text": "A falaj is a tunnel with a slope so gentle that water walks out of the mountain by itself."
+},
+{
+"id": "o3",
+"scene": "oman",
+"text": "No pumps. No engines. The idea is around fifteen hundred years old, and about three thousand of them still work."
+},
+{
+"id": "o4",
+"scene": "oman",
+"text": "Villages share the water by the clock. Your turn might be half an hour a week."
+},
+{
+"id": "y1",
+"scene": "yemen",
+"text": "And then there's Yemen, where time is running out."
+},
+{
+"id": "y2",
+"scene": "yemen",
+"text": "Yemen once built the great dam of Marib, a wonder of the ancient world that fed a kingdom."
+},
+{
+"id": "y3",
+"scene": "yemen",
+"text": "Now its capital, Sana'a, drinks from wells that keep getting deeper."
+},
+{
+"id": "y4",
+"scene": "yemen",
+"text": "For years, experts have warned that it could be the first capital city to run dry."
+},
+{
+"id": "y5",
+"scene": "yemen",
+"text": "And much of the country's water goes to a single plant. Khat, a leaf that people chew."
+},
+{
+"id": "d1",
+"scene": "djibouti",
+"text": "That's seven. Cross the water to Africa, and Djibouti's river turns out to be a pipe."
+},
+{
+"id": "d2",
+"scene": "djibouti",
+"text": "It starts in another country. The water is pumped out of the ground in Ethiopia."
+},
+{
+"id": "d3",
+"scene": "djibouti",
+"text": "The deal promised a hundred thousand cubic meters a day. For years, only about a fifth of that arrived."
+},
+{
+"id": "l1",
+"scene": "libya",
+"text": "But the strangest river in Africa was made by people. And it's in Libya."
+},
+{
+"id": "l2",
+"scene": "libya",
+"text": "In nineteen fifty-three, crews searching for oil in the Sahara hit something else."
+},
+{
+"id": "l3",
+"scene": "libya",
+"text": "Water. A gigantic amount of it, locked inside the rock."
+},
+{
+"id": "l4",
+"scene": "libya",
+"text": "It fell as rain thousands of years ago, back when the Sahara was green."
+},
+{
+"id": "l5",
+"scene": "libya",
+"text": "So Libya buried a network of pipes four meters wide. That's the river you could drive a truck through."
+},
+{
+"id": "l6",
+"scene": "libya",
+"text": "It carries water from the deep desert to the cities on the coast, and it's the largest irrigation project on Earth."
+},
+{
+"id": "l7",
+"scene": "libya",
+"text": "There's just one problem. Rain refills a real river. Almost nothing refills this one."
+},
+{
+"id": "m1",
+"scene": "malta",
+"text": "Nine down. The next three are hiding in Europe."
+},
+{
+"id": "m2",
+"scene": "malta",
+"text": "Malta gets rain every winter. So where does it go?"
+},
+{
+"id": "m3",
+"scene": "malta",
+"text": "Straight down. The islands are limestone, full of cracks, and the rain sinks before it can become a river."
+},
+{
+"id": "m4",
+"scene": "malta",
+"text": "So most of Malta's tap water has to come from the sea."
+},
+{
+"id": "c1",
+"scene": "monaco",
+"text": "Monaco's reason is simpler. There's no room."
+},
+{
+"id": "c2",
+"scene": "monaco",
+"text": "The entire country is two square kilometers, and most of its water arrives from France."
+},
+{
+"id": "v1",
+"scene": "vatican",
+"text": "And the smallest country on Earth has a hundred fountains, and not a drop of its own."
+},
+{
+"id": "v2",
+"scene": "vatican",
+"text": "The Vatican's water comes from Italy. In two thousand seventeen, a drought hit Rome."
+},
+{
+"id": "v3",
+"scene": "vatican",
+"text": "Every fountain was switched off. Nobody there could remember that ever happening before."
+},
+{
+"id": "i1",
+"scene": "islands",
+"text": "Twelve down. The last seven are surrounded by water, and that's exactly the problem."
+},
+{
+"id": "i2",
+"scene": "islands",
+"text": "On a flat coral island, rain sinks into the sand and floats on top of the salt water below."
+},
+{
+"id": "i3",
+"scene": "islands",
+"text": "It makes a thin, hidden layer, shaped like a lens."
+},
+{
+"id": "i4",
+"scene": "islands",
+"text": "Take a little, and you can drink it. Take too much, and the ocean comes up instead."
+},
+{
+"id": "x1",
+"scene": "maldives",
+"text": "The Maldives is made of nearly twelve hundred islands like that."
+},
+{
+"id": "x2",
+"scene": "maldives",
+"text": "In December two thousand fourteen, a fire broke out at the only water plant in the capital."
+},
+{
+"id": "x3",
+"scene": "maldives",
+"text": "Over a hundred thousand people lost their tap water, in the middle of an ocean."
+},
+{
+"id": "x4",
+"scene": "maldives",
+"text": "People fought over bottles in the shops, while India, Sri Lanka and China rushed in water by air and by sea."
+},
+{
+"id": "z1",
+"scene": "bahamas",
+"text": "The Bahamas had a slower version of the same problem."
+},
+{
+"id": "z2",
+"scene": "bahamas",
+"text": "For decades, more than half of the capital's water came from another island, by barge."
+},
+{
+"id": "z3",
+"scene": "bahamas",
+"text": "Rough seas meant no delivery."
+},
+{
+"id": "n1",
+"scene": "nauru",
+"text": "And Nauru is the country that drank from a cargo ship."
+},
+{
+"id": "n2",
+"scene": "nauru",
+"text": "Ships came to this tiny island to collect phosphate. They couldn't sail there empty, so they filled up with fresh water as ballast."
+},
+{
+"id": "n3",
+"scene": "nauru",
+"text": "Nauru drank the ballast."
+},
+{
+"id": "n4",
+"scene": "nauru",
+"text": "But that same mining turned most of the island into a wasteland. And when the phosphate faded, so did the ships."
+},
+{
+"id": "t1",
+"scene": "tuvalu",
+"text": "In Tuvalu, the river is the sky. Roofs catch the rain, and tanks store it."
+},
+{
+"id": "t2",
+"scene": "tuvalu",
+"text": "In two thousand eleven, the rain stopped for about six months."
+},
+{
+"id": "t3",
+"scene": "tuvalu",
+"text": "Families were cut to two buckets a day. Not per person. Per household."
+},
+{
+"id": "w1",
+"scene": "marshall",
+"text": "The Marshall Islands found a cleverer roof. The capital collects the rain that falls on its airport runway."
+},
+{
+"id": "w2",
+"scene": "marshall",
+"text": "Planes land on the water supply."
+},
+{
+"id": "g1",
+"scene": "kiribati",
+"text": "Kiribati drinks from those thin lenses under the coral, where one big wave can turn a well salty."
+},
+{
+"id": "g2",
+"scene": "tonga",
+"text": "And Tonga, built mostly on raised coral rock, makes nineteen."
+},
+{
+"id": "e1",
+"scene": "comoros",
+"text": "So that's the full list. But some lists add one more name."
+},
+{
+"id": "e2",
+"scene": "comoros",
+"text": "The Comoros, between Africa and Madagascar. It isn't riverless. The truth is worse."
+},
+{
+"id": "e3",
+"scene": "comoros",
+"text": "One of its islands, Anjouan, had about fifty rivers that flowed all year."
+},
+{
+"id": "e4",
+"scene": "comoros",
+"text": "Then people cut down the forest that held the rain."
+},
+{
+"id": "e5",
+"scene": "comoros",
+"text": "In a few decades, forty of those fifty rivers dried up."
+},
+{
+"id": "e6",
+"scene": "end",
+"text": "Sand, stone and size kept rivers out of nineteen countries. Here, people did it."
+},
+{
+"id": "e7",
+"scene": "end",
+"text": "They're planting the trees back now. More than a million so far."
+},
+{
+"id": "e8",
+"scene": "end",
+"text": "Nineteen countries learned to survive without a river. The Comoros is trying not to become number twenty."
+},
+{
+"id": "e9",
+"scene": "end",
+"text": "And if a country with no rivers sounds strange, wait until you meet the one with a navy and no sea."
+}
+]
