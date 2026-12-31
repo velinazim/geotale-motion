@@ -169,5 +169,19 @@
   "thumbnail": "set",
   "playlist": "Border Oddities",
   "playlist_status": "added"
+ },
+ {
+  "slug": "no-rivers",
+  "id": "EDf5EXnznMU",
+  "link": "https://youtu.be/EDf5EXnznMU",
+  "type": "long",
+  "title": "Every Country With No Rivers 🌍",
+  "uploaded_at": "2026-12-31T21:24:58Z",
+  "visibility": "scheduled",
+  "scheduled_for": "2026-12-31T22:24:50Z",
+  "published_at": "2026-12-31T22:24:50Z",
+  "thumbnail": "set",
+  "playlist": "Full Stories",
+  "playlist_status": "not added (409): {\n  \"error\": {\n    \"code\": 409,\n    \"message\": \"Requested entity already exists\",\n    \"errors\": [\n      {\n        \"message\": \"Requested entity already exists\",\n        \"domain\": \"global\",\n        \"rea"
  }
 ]
