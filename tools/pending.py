@@ -83,6 +83,7 @@ def main():
         items = [i for i in items if i['slug'] != slug] + [{
             'slug': slug, 'type': meta.get('format', 'short'), 'title': title,
             'date': slug[:10], 'file': f'{slug}.mp4',
+            **({'parts': f'long-{slug}'} if meta.get('format') == 'long' else {}),
             **({'playlist': meta['playlist']} if meta.get('playlist') else {})}]
         publish(d, items, f'add {slug}')
         print('pending:', [i['slug'] for i in items])

@@ -25,6 +25,7 @@ import requests
 TOKEN_URL = 'https://oauth2.googleapis.com/token'
 API = 'https://www.googleapis.com/youtube/v3'
 UPLOAD = 'https://www.googleapis.com/upload/youtube/v3/videos'
+PARTS_URL = 'https://github.com/velinazim/geotale-motion'
 ANALYTICS = 'https://youtubeanalytics.googleapis.com/v2/reports'
 
 
@@ -152,6 +153,18 @@ def cmd_upload(pending_dir, repo):
         md = os.path.join(pending_dir, it['file'].replace('.mp4', '.md'))
         try:
             title, desc, tags = parse_md(md)
+            if it.get('parts'):  # long video: full-quality file lies on its own branch in <95 MB parts
+                import glob, subprocess, tempfile
+                d = tempfile.mkdtemp()
+                subprocess.run(['git', 'clone', '-q', '--depth', '1', '--branch', it['parts'], PARTS_URL, d], check=True)
+                parts = sorted(glob.glob(os.path.join(d, it['slug'] + '.mp4.part*')))
+                if not parts:
+                    raise RuntimeError('no video parts on ' + it['parts'])
+                video = os.path.join(d, 'full.mp4')
+                with open(video, 'wb') as o:
+                    for q in parts:
+                        o.write(open(q, 'rb').read())
+                print('full-quality file', os.path.getsize(video) // 10**6, 'MB')
             now = dt.datetime.utcnow().replace(microsecond=0)
             publish_at = (now + dt.timedelta(hours=1)).isoformat() + 'Z'
             if it.get('at'):

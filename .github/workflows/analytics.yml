@@ -1,0 +1,23 @@
+name: Channel analytics
+# Read-only numbers of the channel (views, watch time, retention) -> analytics/<date>.json
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 5 * * 0'
+concurrency: {group: youtube, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: pip install -q requests && python3 tools/yt_api.py analytics .
+      - run: |
+          git config user.name "GeoTale Motion bot"; git config user.email "velinazim0776@gmail.com"
+          git add -A analytics; git diff --cached --quiet && exit 0
+          git commit -qm "channel analytics"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
