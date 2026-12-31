@@ -1,0 +1,37 @@
+{
+ "slug": "no-rivers",
+ "frames": 13993,
+ "seconds": 466.43333333333334,
+ "mb": 268.348188,
+ "glitch_frames": [],
+ "transcript_issues": [
+  {
+   "i": 12,
+   "script": "They're called wadis, and almost all year long, they're bone dry.",
+   "heard": "They're called waddies, and almost all year long, their bone dried.",
+   "missing": [
+    "wadis",
+    "dry"
+   ]
+  },
+  {
+   "i": 79,
+   "script": "Nauru drank the ballast.",
+   "heard": "now we drank the the the the the the",
+   "missing": [
+    "nauru",
+    "ballast"
+   ]
+  },
+  {
+   "i": 81,
+   "script": "In Tuvalu, the river is the sky. Roofs catch the rain, and tanks store it.",
+   "heard": "And to volume the river is the sky. Roofs catch the rain and tank store it.",
+   "missing": [
+    "in",
+    "tuvalu",
+    "tanks"
+   ]
+  }
+ ]
+}
