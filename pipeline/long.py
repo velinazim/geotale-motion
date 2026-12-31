@@ -227,6 +227,8 @@ def render(slug):
     out = os.path.join(OUT, slug + '.mp4'); t = time.time()
     run(['npx', 'remotion', 'render', BUNDLE, 'Long', out, '--codec=h264', '--crf=19', '--x264-preset=faster', '--audio-codec=aac',
          '--audio-bitrate=192k', f'--concurrency={os.environ.get("RENDER_CONCURRENCY", "4")}', '--log=error'], cwd=ENGINE)
+    tmp = out.replace('.mp4', '.loud.mp4')  # YouTube loudness (-14 LUFS); YouTube turns loud videos down but never quiet ones up
+    run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=7,aresample=48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]); os.replace(tmp, out)
     print(f'render took {time.time() - t:.0f}s, {os.path.getsize(out) / 1e6:.0f} MB', flush=True)
 
 
