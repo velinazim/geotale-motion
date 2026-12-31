@@ -69,6 +69,15 @@ def fake(m, g10):
     return im
 
 
+def tone(o):
+    """calmer than the Shorts look: deserts keep their detail instead of burning out to yellow"""
+    hsv = cv2.cvtColor(o, cv2.COLOR_BGR2HSV).astype(np.float32); hsv[..., 1] = np.clip(hsv[..., 1] * 1.12, 0, 255)
+    x = cv2.cvtColor(hsv.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(np.float32) / 255
+    x = np.where(x < .35, x * 1.08, .378 + (x - .35) * .62)
+    x = (np.clip(x, 0, 1) * 255).astype(np.uint8)
+    return cv2.addWeighted(x, 1.5, cv2.GaussianBlur(x, (0, 0), 3), -.5, 0)
+
+
 def satellite(slug):
     import sat
     out, bg, g10 = {}, '#0a1a34', None
@@ -82,7 +91,7 @@ def satellite(slug):
             src, x0, y0 = sat.mosaic(z, lon0, lon1 - 1e-6, latT, latB)
             px, py = (sat.tx(lon0, z) - x0) * 256, (sat.ty(latT, z) - y0) * 256
             w, h = (lon1 - lon0) * R, (my(latB) - my(latT)) * R
-            im = sat.stylize(src[int(round(py)):int(round(py + h)), int(round(px)):int(round(px + w))])
+            im = tone(src[int(round(py)):int(round(py + h)), int(round(px)):int(round(px + w))])
             if m['name'] == 'world':
                 q = im.reshape(-1, 3); lum = q.sum(1); b = q[lum <= np.percentile(lum, 10)].mean(0)
                 bg = '#%02x%02x%02x' % (int(b[2]), int(b[1]), int(b[0]))

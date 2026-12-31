@@ -174,7 +174,16 @@ export const Scene: React.FC = () => {
             </g>
           );
         })}
-        {mex > 0 && <g transform={`translate(${mexD.x},${mexD.y})`} opacity={mex}><path d={G.MEX} fill={YE} fillOpacity={0.4} stroke={YE} strokeWidth={4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" /></g>}
+        {/* no cloud-free satellite picture exists for these two: drawn reef + island */}
+        {c.z > 1400 && [['TUV', 179.11, -8.5, 0.1, 0.115], ['KIR', 173.0, 1.42, 0.0, 0.0]].map(([k, lo, la, rx, ry]: any) => {
+          if (Math.abs(c.x - lo) > 2 || Math.abs(c.y - Y(la)) > 2) return null;
+          return <g key={'reef' + k}>
+            {rx > 0 && <ellipse cx={lo} cy={Y(la)} rx={rx} ry={ry} fill="#1f8fb0" fillOpacity={0.5} stroke="#3fc6cf" strokeWidth={26} strokeOpacity={0.65} vectorEffect="non-scaling-stroke" />}
+            <path d={G[k]} fill="none" stroke="#2fb3c4" strokeWidth={90} strokeOpacity={0.4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" /><path d={G[k]} fill="none" stroke="#58d8d6" strokeWidth={44} strokeOpacity={0.55} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+            <path d={G[k]} fill="#4f9a55" stroke="#f3dfa6" strokeWidth={11} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+          </g>;
+        })}
+        {mex > 0 && <g transform={`translate(${mexD.x},${mexD.y})`} opacity={mex}><path d={G.MEX} fill="#ff4fa3" fillOpacity={0.42} stroke="#ff8cc6" strokeWidth={4} vectorEffect="non-scaling-stroke" strokeLinejoin="round" /></g>}
         {t > T('d2') - 0.3 && t < En('d3') + 0.2 && <path d={G.ETH} fill={GR} fillOpacity={0.12} stroke={GR} strokeWidth={3} vectorEffect="non-scaling-stroke" />}
       </svg>
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)'}} />
@@ -188,7 +197,7 @@ export const Scene: React.FC = () => {
       })}
 
       {/* ===== HOOK ===== */}
-      {mex > 0 && at(45, 27.5, <div style={{opacity: mex * ramp(t, 1.5, 1.9)}}><Tx s={60} c={YE}>MEXICO</Tx></div>, 'mx', 90, -60)}
+      {mex > 0 && at(45, 27.5, <div style={{opacity: mex * ramp(t, 1.5, 1.9)}}><Tx s={60} c="#ff8cc6">MEXICO</Tx></div>, 'mx', 90, -60)}
       {fact('h2', '35M+', 'PEOPLE', T('h2') + 0.4, En('h2') + 0.2, {x: 1480, y: 330, col: CY})}
       {t > T('h3') && t < T('h4') && <div style={{position: 'absolute', left: 1480, top: 360, transform: `translate(-50%,-50%) scale(${pop(t, T('h3'))})`}}><Icon n="tap" w={360} t={t} /></div>}
       {fact('h4', '19', 'COUNTRIES · 0 RIVERS', T('h4') + 1.4, T('h5') - 0.15, {x: 640, y: 750, col: CY, size: 150})}
