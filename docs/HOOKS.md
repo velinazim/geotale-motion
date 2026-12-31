@@ -42,6 +42,21 @@ sentence was "So why/how…?". It sounded like a lesson and left nothing to wait
 
 Measure: "stayed vs swiped" in Studio for the next 5-6 Shorts against 57-71 % for the first 6.
 
+## Curiosity all the way through (owner, 31 Dec 2026: "merak uyandıran videolar yapmaya başlamamız lazım")
+The hook rule fixed sentence 1, but the middle still ran like a lesson (Baarle: great hook, then six sentences of dukes
+and treaties, the front door forgotten). From #12 on the viewer must have an unanswered question in every second:
+1. **Two questions open by sentence 2.** Sentence 1 opens the first; sentence 2 opens a second, bigger one (a
+   consequence that is still true today, a price, something that went wrong). Neither is answered there.
+2. **Answer one, open the next.** At least every 3 sentences a new question opens. Order facts by what the viewer wants
+   to know next, not by date. A sentence that neither opens nor answers a question is cut.
+3. **The biggest answer comes in the last two sentences.** Before that give clues, not the solution.
+4. **The picture teases too:** show the odd shape, number or place BEFORE the voice explains it.
+5. Never a trick: every question gets a true answer in the video. "But that's not the strangest part" only if the next
+   fact really is stranger, and not in two episodes in a row.
+Write the plan in `hooks.json` as `"loops": [{"question": "...", "opens": 1, "closes": 7}, ...]` (sentence numbers, from 1).
+`tools/hookscore.py` checks it. Model: `episodes/bosnia-coast/`.
+Measure: "stayed vs swiped" and average % viewed for #12-#17 against the earlier Shorts.
+
 ## Body
 - One idea per sentence. Concrete nouns, numbers, dates. Characters for people/countries in conflict.
 - Re-hook at ~50%: "But that's not the strangest part." / "And then it got weirder."

@@ -29,6 +29,9 @@ most gripping topics. Never publish without the owner's "yayınla".
 - Sentence 1 = the hook (docs/HOOKS.md). Last sentence pays off the hook and loops back to the first line.
 - Hook (owner, 29 Dec 2026): follow docs/HOOKS.md "Curiosity first". Write 5 different hooks into
   `episodes/<slug>/hooks.json`, pick the one that hides the reason and makes a viewer ask "wait, how?".
+- Curiosity through the whole video (owner, 31 Dec 2026): follow docs/HOOKS.md "Curiosity all the way through" and write
+  the `"loops"` plan into hooks.json.
+- If the topic line says "SCRIPT READY", use the script/hooks/research already in that episode folder; only fix facts or timing.
 - Run `python3 tools/hookscore.py episodes/<slug>/script.json`; rewrite until it says OK (≥ 8, no FAIL).
 - Run `python3 tools/retention.py episodes/<slug>/script.json` (after episode.json exists); it must say
   `retention check: OK` (length, loop back to the hook, playlist set).

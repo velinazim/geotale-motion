@@ -1,0 +1,34 @@
+{
+ "candidates": [
+  "This city gave away part of its coast to stay free.",
+  "This country is cut in two by a gift from the year sixteen ninety-nine.",
+  "Bosnia has a beach because another city was scared.",
+  "A bridge was built here just to avoid one small town.",
+  "This city invited an empire to be its neighbor."
+ ],
+ "chosen": 0,
+ "viewer_question": "How can giving away your own land keep you free?",
+ "withheld": "The strip went to the Ottomans as a buffer, so Venice could not attack Dubrovnik by land without entering Ottoman territory.",
+ "loops": [
+  {
+   "question": "How can giving away land keep a city free?",
+   "opens": 1,
+   "closes": 7
+  },
+  {
+   "question": "Which country is still cut in two by it?",
+   "opens": 2,
+   "closes": 9
+  },
+  {
+   "question": "What was the crazy answer to Venice?",
+   "opens": 5,
+   "closes": 6
+  },
+  {
+   "question": "Who has the strip now, and what did it cause?",
+   "opens": 8,
+   "closes": 10
+  }
+ ]
+}
