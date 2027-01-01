@@ -11,6 +11,12 @@ most gripping topics. Never publish without the owner's "yayınla".
   owner has not been told yet (no `notified: true`), finish step 6 for it first instead of making a new one.
 
 ## 1. Pick the topic
+- **Friday (from 8 Jan 2027): teaser of this week's long video, not the chain.** Take the newest long video in `topics_long.md` that is ticked or
+  rendered this week (research and script in `episodes/<slug>/`). Pick its ONE most gripping story and tell it as a normal Short (all rules below),
+  slug `<long-slug>-teaser`, playlist "Full Stories". It must pay off its own hook; the last on-screen label says "FULL STORY ON THE CHANNEL".
+  If the long video is already in uploads.json, put `Full story: <link>` as the first description line. Tell the owner which long video to set as
+  "İlgili video", and that it can be chosen only after the long video is public (Saturday 21:00). No long video this week → take the chain's next line.
+- **Monday and Wednesday: the chain**, as follows.
 - Take the first unchecked line in `topics.md` (the fixed 30-video chain, in order). Do NOT reorder, skip or add
   topics on your own; the owner approved this chain. Only the owner can swap a topic in (e.g. from Reserve).
   If research shows the hook's fact is wrong, keep the topic and fix the hook.
