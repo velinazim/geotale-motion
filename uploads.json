@@ -183,5 +183,19 @@
   "thumbnail": "set",
   "playlist": "Full Stories",
   "playlist_status": "not added (409): {\n  \"error\": {\n    \"code\": 409,\n    \"message\": \"Requested entity already exists\",\n    \"errors\": [\n      {\n        \"message\": \"Requested entity already exists\",\n        \"domain\": \"global\",\n        \"rea"
+ },
+ {
+  "slug": "bosnia-coast",
+  "id": "USZ3roI3w0k",
+  "link": "https://youtube.com/shorts/USZ3roI3w0k",
+  "type": "short",
+  "title": "Why Bosnia's Coast Cuts Croatia in Two 🇧🇦",
+  "uploaded_at": "2027-01-01T18:40:13Z",
+  "visibility": "scheduled",
+  "scheduled_for": "2027-01-01T19:40:09Z",
+  "published_at": "2027-01-01T19:40:09Z",
+  "thumbnail": "set",
+  "playlist": "Border Oddities",
+  "playlist_status": "added"
  }
 ]
