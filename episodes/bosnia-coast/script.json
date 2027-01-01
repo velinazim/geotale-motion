@@ -1,12 +1,42 @@
 [
- {"scene": "hook", "text": "This city gave away part of its coast to stay free."},
- {"scene": "split", "text": "Three centuries later, that gift still cuts a country in two."},
- {"scene": "dubrovnik", "text": "It's Dubrovnik, once a tiny republic with a giant rival."},
- {"scene": "venice", "text": "Venice already ruled much of the coast next door."},
- {"scene": "crazy", "text": "Dubrovnik's answer looked crazy."},
- {"scene": "gift", "text": "In sixteen ninety-nine, it handed a strip of land to the Ottoman Empire."},
- {"scene": "buffer", "text": "Now, to attack by land, Venice had to cross Ottoman soil first."},
- {"scene": "stayed", "text": "The trick worked, but the strip never came back."},
- {"scene": "bosnia", "text": "Today it's Bosnia's only coast, and Croatia is split in two."},
- {"scene": "bridge", "text": "In twenty twenty-two, Croatia opened a giant bridge around that coast, because..."}
+ {
+  "scene": "hook",
+  "text": "This city gave away part of its coast to stay free."
+ },
+ {
+  "scene": "split",
+  "text": "Three centuries later, that gift still cuts a country in two."
+ },
+ {
+  "scene": "dubrovnik",
+  "text": "It's Dubrovnik, once a tiny republic with a giant rival."
+ },
+ {
+  "scene": "venice",
+  "text": "Venice already ruled much of the coast next door."
+ },
+ {
+  "scene": "crazy",
+  "text": "Dubrovnik's answer looked crazy."
+ },
+ {
+  "scene": "gift",
+  "text": "In sixteen ninety-nine, it handed a strip of land to the Ottoman Empire."
+ },
+ {
+  "scene": "buffer",
+  "text": "Now, to attack by land, Venice had to cross Ottoman soil first."
+ },
+ {
+  "scene": "stayed",
+  "text": "The trick worked, but the strip never came back."
+ },
+ {
+  "scene": "bosnia",
+  "text": "Today it's Bosnia's only coast, and Croatia is split in two."
+ },
+ {
+  "scene": "bridge",
+  "text": "In twenty twenty-two, Croatia opened a giant bridge around that coast, because..."
+ }
 ]
